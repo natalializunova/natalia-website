@@ -139,7 +139,8 @@ p.muted { max-width: var(--measure-body); }
 .page-hero__inner { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; max-width: var(--container-narrow); gap: var(--space-4); }
 .page-hero h1 { max-width: var(--measure-heading); }
 .page-hero .lead { max-width: var(--measure-lead); }
-.split { display: grid; align-items: center; gap: var(--content-gap); }
+.split { display: grid; align-items: center; gap: var(--layout-column-gap); }
+.split > .stack { width: min(100%, var(--column-copy-max)); justify-self: start; }
 .stack { display: grid; gap: var(--text-flow-gap); }
 .stack > p { max-width: var(--measure-body); }
 .breadcrumbs { padding-block: var(--space-4); color: var(--color-muted); font-size: var(--text-xs); }

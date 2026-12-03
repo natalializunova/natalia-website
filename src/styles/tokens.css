@@ -63,12 +63,14 @@
   --measure-lead: 50ch;
   --measure-body: 62ch;
   --measure-wide: 68ch;
+  --column-copy-max: 38rem;
+  --layout-column-gap: clamp(var(--space-5), 2.4vw, var(--space-7));
   --header-height: clamp(4.75rem, 6.4vw, 5.75rem);
-  --hero-block-gap: clamp(var(--space-6), 5vw, var(--space-9));
+  --hero-block-gap: var(--layout-column-gap);
   --hero-edge-space: clamp(var(--space-3), 2svh, var(--space-6));
   --section-space: clamp(var(--space-7), 4.5vw, var(--space-8));
   --section-space-compact: clamp(var(--space-6), 3.5vw, var(--space-7));
-  --content-gap: clamp(var(--space-5), 2.4vw, var(--space-7));
+  --content-gap: var(--layout-column-gap);
   --text-flow-gap: clamp(var(--space-3), 1.4vw, var(--space-5));
 
   /* Component sizing */

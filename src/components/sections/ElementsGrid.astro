@@ -194,7 +194,7 @@ const initialElement = elements[0];
   .element-card {
     --card-accent: 181 154 101;
     position: relative;
-    min-height: clamp(12rem, 38vw, 18rem);
+    min-height: clamp(10rem, 38vw, 14rem);
     padding: 0;
     overflow: hidden;
     border: 1px solid rgb(var(--card-accent) / 18%);
@@ -248,7 +248,7 @@ const initialElement = elements[0];
   .element-card__atmosphere { z-index: 1; }
   .element-card__shade { inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(7 7 8 / 10%), transparent 40%, rgb(7 7 8 / 84%)); }
 
-  .element-card__name { position: absolute; right: var(--space-4); bottom: var(--space-4); left: var(--space-4); z-index: 3; font-family: var(--font-display); font-size: var(--text-h3); line-height: var(--leading-heading); text-shadow: 0 0.65rem 1.5rem rgb(0 0 0 / 82%); }
+  .element-card__name { position: absolute; right: var(--space-4); bottom: var(--space-4); left: var(--space-4); z-index: 3; font-family: var(--font-display); font-size: var(--text-lg); line-height: var(--leading-heading); text-shadow: 0 0.65rem 1.5rem rgb(0 0 0 / 82%); }
 
   .element-card--earth .element-card__atmosphere { background: radial-gradient(circle at 68% 26%, rgb(216 184 108 / 26%), transparent 36%); animation: earth-light 7s ease-in-out infinite alternate; }
   .element-card--water .element-card__atmosphere { background: linear-gradient(112deg, transparent 18%, rgb(197 221 229 / 20%) 48%, transparent 76%); mix-blend-mode: screen; animation: water-shimmer 3.8s ease-in-out infinite alternate; }
@@ -269,7 +269,8 @@ const initialElement = elements[0];
   @keyframes fire-glow { from { opacity: 0.3; transform: scale(0.92); } to { opacity: 0.84; transform: scale(1.12); } }
   @keyframes air-mist { from { opacity: 0.2; transform: translateX(-14%); } to { opacity: 0.68; transform: translateX(14%); } }
 
-  @media (min-width: 64rem) { .element-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } .element-card { min-height: clamp(14rem, 19vw, 19rem); } }
+  @media (min-width: 36rem) { .element-card { min-height: 0; aspect-ratio: 3 / 2; } }
+  @media (min-width: 64rem) { .element-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 35rem) { .element-card { min-height: 10rem; } .element-card__name { right: 0.75rem; bottom: 0.75rem; left: 0.75rem; } .element-panel { min-height: 0; } }
   @media (prefers-reduced-motion: reduce) { .element-card__video { display: none; } .element-card__atmosphere { animation: none !important; } .element-card, .element-card::after, .element-panel__glow { transition: none; } }
 </style>

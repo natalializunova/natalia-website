@@ -64,6 +64,7 @@
   --measure-body: 62ch;
   --measure-wide: 68ch;
   --column-copy-max: 38rem;
+  --feature-media-max: 30rem;
   --layout-column-gap: clamp(var(--space-5), 2.4vw, var(--space-7));
   --header-height: clamp(4.75rem, 6.4vw, 5.75rem);
   --hero-block-gap: var(--layout-column-gap);

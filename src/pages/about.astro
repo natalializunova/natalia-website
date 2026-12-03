@@ -2,17 +2,20 @@
 import { Image } from 'astro:assets';
 import authorPortrait from '../assets/images/home/author-portrait-v1.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageContainer from '../components/layout/PageContainer.astro';
+import Section from '../components/layout/Section.astro';
 import PageHero from '../components/sections/PageHero.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import DecorativeFrame from '../components/ui/DecorativeFrame.astro';
 ---
 <BaseLayout title="Обо мне" description="Страница автора проекта Натальи Лизуновой: путь, подход и будущая подтверждённая биография." noindex>
   <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Обо мне' }]} />
   <PageHero eyebrow="Наталья Лизунова" title="Обо мне" description="Здесь появятся личная история, профессиональный путь и подтверждённые сведения об авторе проекта." />
-  <section class="section">
-    <div class="container split split--reverse">
-      <div class="placeholder-frame about-portrait">
+  <Section>
+    <PageContainer class="split split--reverse">
+      <DecorativeFrame variant="arch" class="about-portrait">
         <Image src={authorPortrait} alt="Художественный портрет Натальи Лизуновой в мистическом образе" widths={[520, 760, 1040]} sizes="(min-width: 64rem) 45vw, 100vw" loading="eager" />
-      </div>
+      </DecorativeFrame>
       <div class="stack">
         <p class="eyebrow">Редакционная заметка</p>
         <h2>Биография готовится</h2>
@@ -21,12 +24,12 @@ import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
         <p class="muted">После интервью с автором здесь появятся проверенная биография, личная история возникновения проекта, подход к работе и документы — только если они важны для выбранных форматов.</p>
         <div class="notice">Нужны материалы: краткая и полная биография, описание подхода, подтверждённое образование и реквизиты при необходимости.</div>
       </div>
-    </div>
-  </section>
-  <section class="section section--surface"><div class="container grid grid--3"><article class="card card__body"><p class="card__meta">Будущий раздел</p><h3>Личная история</h3><p>Путь к теме проекта и важные поворотные точки.</p></article><article class="card card__body"><p class="card__meta">Будущий раздел</p><h3>Подход к работе</h3><p>Принципы, границы и формат взаимодействия.</p></article><article class="card card__body"><p class="card__meta">Будущий раздел</p><h3>Образование</h3><p>Только точные сведения и подтверждённые документы.</p></article></div></section>
+    </PageContainer>
+  </Section>
+  <Section tone="surface"><PageContainer class="grid grid--3"><article class="card card__body"><p class="card__meta">Будущий раздел</p><h3>Личная история</h3><p>Путь к теме проекта и важные поворотные точки.</p></article><article class="card card__body"><p class="card__meta">Будущий раздел</p><h3>Подход к работе</h3><p>Принципы, границы и формат взаимодействия.</p></article><article class="card card__body"><p class="card__meta">Будущий раздел</p><h3>Образование</h3><p>Только точные сведения и подтверждённые документы.</p></article></PageContainer></Section>
 </BaseLayout>
 
 <style>
-  .about-portrait { min-height: clamp(30rem, 52vw, 43rem); }
-  .about-portrait :global(img) { object-position: center 20%; }
+  :global(.about-portrait) { min-height: clamp(30rem, 52vw, 43rem); }
+  :global(.about-portrait img) { object-position: center 20%; }
 </style>

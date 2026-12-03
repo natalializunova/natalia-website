@@ -1,7 +1,9 @@
 :root {
+  /* Brand palette */
   --color-bg: #111012;
   --color-surface: #1d1b1c;
   --color-surface-soft: #171516;
+  --color-surface-deep: #09090a;
   --color-burgundy: #54232f;
   --color-burgundy-light: #743543;
   --color-clay: #955a43;
@@ -11,41 +13,86 @@
   --color-gold-muted: #8c744b;
   --color-metal: #8c857b;
   --color-text: #f0e9de;
+  --color-ivory: var(--color-text);
   --color-muted: #b7aea3;
   --color-border: #3a3232;
   --color-black: #050506;
 
+  /* Typography */
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body: Manrope, 'Segoe UI', Arial, sans-serif;
-  /* Site typography policy: one fluid, proportional scale for every page. */
-  --text-xs: clamp(0.78rem, 0.12vw + 0.75rem, 0.86rem);
-  --text-sm: clamp(0.9rem, 0.16vw + 0.86rem, 1rem);
-  --text-base: clamp(1.0625rem, 0.22vw + 1rem, 1.1875rem);
-  --text-lg: clamp(1.25rem, 0.48vw + 1.12rem, 1.55rem);
-  --text-h3: clamp(1.625rem, 1.2vw + 1.2rem, 2.25rem);
-  --text-h2: clamp(2.375rem, 2.3vw + 1.45rem, 3.5rem);
-  --text-h1: clamp(3.25rem, 3.8vw + 1.65rem, 4.75rem);
-  --text-quote: clamp(1.35rem, 1vw + 1.05rem, 1.9rem);
+  --font-sans: var(--font-body);
+  --text-xs: clamp(0.8125rem, 0.08vw + 0.79rem, 0.875rem);
+  --text-sm: clamp(0.9375rem, 0.12vw + 0.9rem, 1rem);
+  --text-base: clamp(1rem, 0.18vw + 0.96rem, 1.125rem);
+  --text-lg: clamp(1.1875rem, 0.34vw + 1.1rem, 1.4375rem);
+  --text-h3: clamp(1.5rem, 0.9vw + 1.25rem, 2.125rem);
+  --text-h2: clamp(2.125rem, 1.9vw + 1.45rem, 3.375rem);
+  --text-h1: clamp(2.75rem, 3vw + 1.6rem, 4.75rem);
+  --text-hero: clamp(3rem, min(5.2vw, 8.25svh), 6rem);
+  --text-hero-copy: clamp(1.0625rem, min(1.45vw, 2.35svh), 1.625rem);
+  --text-nav: clamp(1.0625rem, 0.24vw + 1rem, 1.1875rem);
+  --text-quote: clamp(1.35rem, 0.7vw + 1.14rem, 1.875rem);
   --text-xl: var(--text-h2);
   --text-2xl: var(--text-h1);
   --leading-body: 1.68;
   --leading-display: 1.04;
-  --leading-heading: 1.1;
+  --leading-heading: 1.12;
+  --tracking-display: -0.025em;
+  --tracking-label: 0.16em;
+  --tracking-action: 0.055em;
 
-  --space-1: 0.5rem;
-  --space-2: 0.75rem;
-  --space-3: 1rem;
-  --space-4: 1.5rem;
-  --space-5: 2rem;
-  --space-6: 3rem;
-  --space-7: 4.5rem;
-  --space-8: clamp(5rem, 9vw, 9rem);
-  --page-gutter: clamp(1.25rem, 3vw, 3rem);
-  --page-gutter-wide: 5cm;
-  --hero-top-space: clamp(1.5rem, 3vw, 3rem);
-  --section-space: clamp(5rem, 8vw, 7.5rem);
+  /* 4–96 px spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Layout */
+  --page-gutter: clamp(1rem, 3vw, 3rem);
+  --container-max: 90rem;
+  --container-wide: 100rem;
   --container-narrow: 54rem;
+  --container-reading: 46rem;
+  --header-height: clamp(4.75rem, 6.4vw, 5.75rem);
+  --hero-block-gap: clamp(var(--space-6), 5vw, var(--space-9));
+  --hero-edge-space: clamp(var(--space-3), 2svh, var(--space-6));
+  --section-space: clamp(var(--space-8), 7vw, var(--space-9));
+  --section-space-compact: clamp(var(--space-7), 5vw, var(--space-8));
+  --content-gap: clamp(var(--space-5), 3vw, var(--space-7));
+
+  /* Component sizing */
+  --size-sigil: clamp(4.1rem, 5vw, 5rem);
+  --size-icon-control: 3rem;
+  --size-icon-cart: 1.65rem;
+  --size-touch-target: 3rem;
+
+  /* Decorative system */
+  --border-subtle: 1px solid rgb(185 154 95 / 18%);
+  --border-default: 1px solid var(--color-border);
+  --border-emphasis: 1px solid rgb(185 154 95 / 42%);
+  --frame-inset: var(--space-3);
   --radius-sm: 0.25rem;
-  --radius-arch: 999px 999px 0.5rem 0.5rem;
-  --transition: 180ms ease;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-arch: 48% 48% var(--radius-lg) var(--radius-lg) / 18% 18% var(--radius-lg) var(--radius-lg);
+  --shadow-card: 0 1.5rem 3.5rem rgb(0 0 0 / 20%);
+  --shadow-frame: 0 2rem 5rem rgb(0 0 0 / 34%);
+  --shadow-focus: 0 0 0 3px rgb(185 154 95 / 12%);
+  --transition-fast: 180ms ease;
+  --transition-slow: 420ms ease;
+  --transition: var(--transition-fast);
+}
+
+@media (max-width: 41.99rem) {
+  :root {
+    --header-height: 4.75rem;
+    --size-sigil: 4rem;
+    --section-space: var(--space-8);
+  }
 }

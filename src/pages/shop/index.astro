@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageContainer from '../../components/layout/PageContainer.astro';
+import Section from '../../components/layout/Section.astro';
 import PageHero from '../../components/sections/PageHero.astro';
-import ContentCard from '../../components/ui/ContentCard.astro';
+import SectionHeading from '../../components/sections/SectionHeading.astro';
+import ProductCard from '../../components/ui/ProductCard.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
 import Button from '../../components/ui/Button.astro';
 import { products } from '../../data/products';
@@ -9,14 +12,11 @@ import { products } from '../../data/products';
 <BaseLayout title="Лавка артефактов" description="Будущий каталог свечей, календарей, ритуальных наборов и других авторских артефактов." noindex>
   <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Лавка артефактов' }]} />
   <PageHero eyebrow="Каталог" title="Лавка артефактов" description="Основа будущего магазина без фиктивной оплаты, наличия и неподтверждённых цен." />
-  <section class="section">
-    <div class="container">
-      <div class="section-heading">
-        <h2>Предметы с историей и смыслом</h2>
-        <p class="lead">Категории будущей лавки. Ассортимент, состав и условия продаж ещё не опубликованы.</p>
-      </div>
-      <div class="grid grid--4">{products.map((item) => <ContentCard href={`/shop/${item.slug}/`} title={item.title} summary={item.summary} image={item.image} imageAlt={item.imageAlt} meta={item.category} />)}</div>
+  <Section>
+    <PageContainer>
+      <SectionHeading title="Предметы с историей и смыслом" description="Категории будущей лавки. Ассортимент, состав и условия продаж ещё не опубликованы." />
+      <div class="grid grid--4">{products.map((item) => <ProductCard href={`/shop/${item.slug}/`} title={item.title} summary={item.summary} image={item.image} imageAlt={item.imageAlt} category={item.category} />)}</div>
       <div class="button-row"><Button href="/cart/" variant="ghost">О будущей корзине</Button></div>
-    </div>
-  </section>
+    </PageContainer>
+  </Section>
 </BaseLayout>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  variant?: 'default' | 'arch';
+  class?: string;
+}
+
+const { variant = 'default', class: className, ...attributes } = Astro.props;
+---
+
+<div
+  class:list={['decorative-frame', variant === 'arch' && 'decorative-frame--arch', className]}
+  {...attributes}
+>
+  <slot />
+</div>

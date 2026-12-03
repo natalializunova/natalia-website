@@ -1,4 +1,6 @@
 ---
+import TextLink from './TextLink.astro';
+
 interface Props {
   href: string;
   title: string;
@@ -17,14 +19,13 @@ const { href, title, summary, image, imageAlt, meta } = Astro.props;
     {meta && <p class="card__meta">{meta}</p>}
     <h3>{title}</h3>
     <p>{summary}</p>
-    <a class="text-link" href={href}>Подробнее<span class="visually-hidden">: {title}</span></a>
+    <TextLink href={href} label={title}>Подробнее</TextLink>
   </div>
 </article>
 <style>
   .content-card { display: grid; grid-template-rows: auto 1fr; }
-  .content-card__visual { position: relative; margin: 0.65rem 0.65rem 0; overflow: hidden; border-radius: 48% 48% 0.35rem 0.35rem / 20% 20% 0.35rem 0.35rem; }
-  .content-card__visual::after { position: absolute; inset: 0; border: 1px solid rgb(216 184 108 / 18%); border-radius: inherit; box-shadow: inset 0 -3rem 4rem rgb(5 5 6 / 20%); content: ''; pointer-events: none; }
+  .content-card__visual { position: relative; margin: var(--space-3) var(--space-3) 0; overflow: hidden; border-radius: var(--radius-arch); }
+  .content-card__visual::after { position: absolute; inset: 0; border: var(--border-subtle); border-radius: inherit; box-shadow: inset 0 -3rem 4rem rgb(5 5 6 / 20%); content: ''; pointer-events: none; }
   .content-card .card__body { align-content: start; }
-  .content-card .text-link { margin-top: auto; padding-top: 0.35rem; }
-  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .content-card .text-link { margin-top: auto; padding-top: var(--space-1); }
 </style>

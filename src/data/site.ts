@@ -3,8 +3,8 @@ export const site = {
   shortName: 'Light Inside «Ведьма во мне»',
   author: 'Наталья Лизунова',
   sigil: {
-    width: 'clamp(3.65rem, 5.5vw, 4.8rem)',
-    height: 'clamp(3.65rem, 5.5vw, 4.8rem)',
+    width: 'var(--size-sigil)',
+    height: 'var(--size-sigil)',
     scale: 1,
     translateX: '0px',
     translateY: '0px',

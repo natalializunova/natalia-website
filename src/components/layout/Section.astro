@@ -1,0 +1,21 @@
+---
+interface Props {
+  tone?: 'default' | 'surface';
+  compact?: boolean;
+  class?: string;
+}
+
+const { tone = 'default', compact = false, class: className, ...attributes } = Astro.props;
+---
+
+<section
+  class:list={[
+    'section',
+    tone === 'surface' && 'section--surface',
+    compact && 'section--compact',
+    className,
+  ]}
+  {...attributes}
+>
+  <slot />
+</section>

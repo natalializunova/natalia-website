@@ -1,0 +1,19 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  split?: boolean;
+  class?: string;
+}
+
+const { eyebrow, title, description, split = false, class: className } = Astro.props;
+---
+
+<header class:list={['section-heading', split && 'section-heading--split', className]}>
+  <div>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2>{title}</h2>
+  </div>
+  {description && <p class="lead"><slot>{description}</slot></p>}
+</header>

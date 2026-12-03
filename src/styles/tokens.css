@@ -59,12 +59,17 @@
   --container-wide: 100rem;
   --container-narrow: 54rem;
   --container-reading: 46rem;
+  --measure-heading: 18ch;
+  --measure-lead: 50ch;
+  --measure-body: 62ch;
+  --measure-wide: 68ch;
   --header-height: clamp(4.75rem, 6.4vw, 5.75rem);
   --hero-block-gap: clamp(var(--space-6), 5vw, var(--space-9));
   --hero-edge-space: clamp(var(--space-3), 2svh, var(--space-6));
-  --section-space: clamp(var(--space-8), 7vw, var(--space-9));
-  --section-space-compact: clamp(var(--space-7), 5vw, var(--space-8));
-  --content-gap: clamp(var(--space-5), 3vw, var(--space-7));
+  --section-space: clamp(var(--space-7), 4.5vw, var(--space-8));
+  --section-space-compact: clamp(var(--space-6), 3.5vw, var(--space-7));
+  --content-gap: clamp(var(--space-5), 2.4vw, var(--space-7));
+  --text-flow-gap: clamp(var(--space-3), 1.4vw, var(--space-5));
 
   /* Component sizing */
   --size-sigil: clamp(4.1rem, 5vw, 5rem);
@@ -93,6 +98,7 @@
   :root {
     --header-height: 4.75rem;
     --size-sigil: 4rem;
-    --section-space: var(--space-8);
+    --section-space: clamp(var(--space-6), 9vw, var(--space-7));
+    --section-space-compact: var(--space-6);
   }
 }

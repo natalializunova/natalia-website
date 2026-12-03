@@ -255,14 +255,14 @@ const initialElement = elements[0];
   .element-card--fire .element-card__atmosphere { background: radial-gradient(ellipse at 50% 66%, rgb(255 143 53 / 32%), transparent 52%); mix-blend-mode: screen; animation: fire-glow 2.1s ease-in-out infinite alternate; }
   .element-card--air .element-card__atmosphere { background: linear-gradient(100deg, transparent 8%, rgb(236 235 226 / 22%) 40%, transparent 68%); mix-blend-mode: screen; animation: air-mist 5.4s ease-in-out infinite alternate; }
 
-  .element-panel { position: relative; min-height: 18rem; margin-top: clamp(var(--space-3), 2vw, var(--space-5)); padding: clamp(var(--space-6), 5vw, var(--space-8)); overflow: hidden; border-radius: var(--radius-lg); background: linear-gradient(145deg, rgb(19 18 20 / 98%), rgb(8 8 9 / 100%)); }
+  .element-panel { position: relative; min-height: 0; margin-top: clamp(var(--space-3), 2vw, var(--space-5)); padding: clamp(var(--space-5), 3vw, var(--space-7)); overflow: hidden; border-radius: var(--radius-lg); background: linear-gradient(145deg, rgb(19 18 20 / 98%), rgb(8 8 9 / 100%)); }
   .element-panel::before { position: absolute; top: 0; right: 0; left: 0; height: 4rem; background: linear-gradient(180deg, rgb(var(--active-accent) / 13%), transparent); content: ''; pointer-events: none; }
   .element-panel__glow { position: absolute; top: -9rem; left: 8%; width: 34rem; height: 20rem; border-radius: 50%; background: rgb(var(--active-accent) / 12%); filter: blur(5rem); pointer-events: none; transition: background 300ms ease; }
-  .element-panel__copy { position: relative; z-index: 1; max-width: 66rem; }
-  .element-panel__subtitle { margin: 0 0 var(--space-3); color: rgb(var(--active-accent) / 92%); font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
-  .element-panel h3 { max-width: 25ch; margin: 0 0 var(--space-5); font-size: var(--text-h3); }
-  .element-panel__summary { max-width: 58rem; margin: 0 0 var(--space-4); color: var(--color-ivory); font-size: var(--text-base); line-height: var(--leading-body); }
-  .element-panel__introduction { max-width: 58rem; margin: 0; color: var(--color-muted); line-height: 1.75; }
+  .element-panel__copy { position: relative; z-index: 1; display: grid; max-width: var(--measure-wide); gap: var(--text-flow-gap); }
+  .element-panel__subtitle { margin: 0; color: rgb(var(--active-accent) / 92%); font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .element-panel h3 { max-width: var(--measure-heading); margin: 0; font-size: var(--text-h3); }
+  .element-panel__summary { max-width: var(--measure-lead); margin: 0; color: var(--color-ivory); font-size: var(--text-base); line-height: var(--leading-body); }
+  .element-panel__introduction { max-width: var(--measure-body); margin: 0; color: var(--color-muted); line-height: 1.7; }
 
   @keyframes earth-light { from { opacity: 0.28; transform: translate3d(-4%, 2%, 0) scale(0.96); } to { opacity: 0.74; transform: translate3d(4%, -2%, 0) scale(1.06); } }
   @keyframes water-shimmer { from { opacity: 0.22; transform: translateX(-12%) skewX(-5deg); } to { opacity: 0.72; transform: translateX(12%) skewX(5deg); } }

@@ -11,6 +11,18 @@
   --color-gold-bright: #d8b86c;
   --color-gold: #b99a5f;
   --color-gold-muted: #8c744b;
+  --color-gold-radiant: #ffd700;
+  --color-gold-highlight: #fff0a3;
+  --color-gold-deep: #b8860b;
+  --color-gold-editorial: #f5c542;
+  --color-gold-editorial-light: #f8da80;
+  --color-gold-antique: #a8813c;
+  --color-bg-editorial: #100c0d;
+  --color-surface-burgundy: #211316;
+  --color-surface-burgundy-deep: #301b20;
+  --color-text-editorial: #e0d5c8;
+  --color-muted-editorial: #beb0a3;
+  --color-heading-editorial: #f0e4d3;
   --color-metal: #8c857b;
   --color-text: #f0e9de;
   --color-ivory: var(--color-text);
@@ -22,6 +34,8 @@
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body: Manrope, 'Segoe UI', Arial, sans-serif;
   --font-sans: var(--font-body);
+  --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-reading: 'Old Standard TT', Georgia, 'Times New Roman', serif;
   --text-xs: clamp(0.8125rem, 0.08vw + 0.79rem, 0.875rem);
   --text-sm: clamp(0.9375rem, 0.12vw + 0.9rem, 1rem);
   --text-base: clamp(1rem, 0.18vw + 0.96rem, 1.125rem);
@@ -65,6 +79,7 @@
   --measure-wide: 68ch;
   --column-copy-max: 38rem;
   --feature-media-max: 30rem;
+  --author-portrait-max: 36rem;
   --layout-column-gap: clamp(var(--space-5), 2.4vw, var(--space-7));
   --header-height: clamp(4.75rem, 6.4vw, 5.75rem);
   --hero-block-gap: var(--layout-column-gap);

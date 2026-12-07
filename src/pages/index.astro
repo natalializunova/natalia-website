@@ -10,7 +10,7 @@ import ContentCard from '../components/ui/ContentCard.astro';
 import ElementsGrid from '../components/sections/ElementsGrid.astro';
 import LivingHeroScene from '../components/sections/LivingHeroScene.astro';
 import SectionHeading from '../components/sections/SectionHeading.astro';
-import { services } from '../data/services';
+import { workDirections } from '../data/work-directions';
 import { site } from '../data/site';
 ---
 <BaseLayout title={site.name} description={site.description} image={heroImage.src}>
@@ -71,10 +71,8 @@ import { site } from '../data/site';
       <SectionHeading
         eyebrow="Услуги и практики"
         title="Пространство личной работы"
-        description="Ниже — редакционные заготовки будущих форматов, а не действующие коммерческие предложения."
       />
-      <div class="grid grid--4">{services.map((item) => <ContentCard href={`/services/${item.slug}/`} title={item.title} summary={item.summary} image={item.image} imageAlt={item.imageAlt} meta={item.eyebrow} />)}</div>
-      <div class="button-row"><Button href="/services/" variant="ghost">Весь каталог</Button></div>
+      <div class="grid directions-grid">{workDirections.map((item) => <ContentCard variant="direction" href={item.href} title={item.title} image={item.image} imageAlt={item.imageAlt} imagePosition={item.imagePosition} />)}</div>
     </PageContainer>
   </Section>
 
@@ -103,7 +101,10 @@ import { site } from '../data/site';
   .philosophy-shell__quote::before { position: absolute; bottom: 0.78em; left: 0; width: clamp(1.75rem, 3.5vw, 3.5rem); height: 1px; background: linear-gradient(90deg, var(--color-gold-muted), transparent); content: ''; }
   .elements-section { background: radial-gradient(circle at 68% 38%, rgb(181 154 101 / 6%), transparent 34rem), linear-gradient(180deg, rgb(22 20 22 / 40%), rgb(29 27 28 / 70%) 42%, rgb(17 16 18 / 52%)); }
   :global(.elements-section__heading .lead) { max-width: var(--measure-lead); margin-left: 0; color: var(--color-sand); font-family: var(--font-display); font-style: italic; text-align: left; }
-  .services-section { background: linear-gradient(180deg, rgb(20 18 20 / 48%), rgb(29 27 28 / 68%) 50%, rgb(18 17 19 / 48%)); }
+  .services-section { padding-block: var(--section-space-compact); background: linear-gradient(180deg, rgb(20 18 20 / 48%), rgb(29 27 28 / 68%) 50%, rgb(18 17 19 / 48%)); }
+  :global(.services-section .section-heading) { margin-bottom: clamp(var(--space-5), 2.4vw, var(--space-6)); }
+  :global(.services-section .section-heading h2) { max-width: none; font-size: clamp(2rem, 2.6vw, 2.5rem); }
+  .directions-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
   @media (min-width: 54rem) {
     .hero__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero__visual { display: flex; min-width: 0; align-items: center; justify-content: stretch; }
@@ -123,6 +124,8 @@ import { site } from '../data/site';
     .philosophy-shell__copy { gap: clamp(var(--space-3), 2.2svh, var(--space-5)); }
     .philosophy-shell__quote { padding-top: clamp(var(--space-5), 3svh, var(--space-7)); }
   }
+  @media (min-width: 42rem) { .directions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 75rem) { .directions-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 47.99rem) { .philosophy-shell__quote { margin-top: var(--space-5); padding-top: var(--space-5); padding-left: var(--space-7); } }
   @media (min-width: 54rem) and (max-height: 46rem) {
     .hero h1 { font-size: clamp(3rem, min(4.8vw, 7.4svh), 4.75rem); }

@@ -4,28 +4,48 @@ import TextLink from './TextLink.astro';
 interface Props {
   href: string;
   title: string;
-  summary: string;
+  summary?: string;
   image: string;
   imageAlt: string;
   meta?: string;
+  variant?: 'default' | 'direction';
+  imagePosition?: string;
 }
-const { href, title, summary, image, imageAlt, meta } = Astro.props;
+const { href, title, summary, image, imageAlt, meta, variant = 'default', imagePosition = 'center' } = Astro.props;
 ---
-<article class="card content-card">
-  <div class="content-card__visual">
-    <img class="card__image" src={image} alt={imageAlt} width="800" height="600" loading="lazy" decoding="async" />
-  </div>
-  <div class="card__body">
-    {meta && <p class="card__meta">{meta}</p>}
-    <h3>{title}</h3>
-    <p>{summary}</p>
-    <TextLink href={href} label={title}>Подробнее</TextLink>
-  </div>
-</article>
+{variant === 'direction' ? (
+  <a class="direction-card" href={href} aria-label={title}>
+    <span class="direction-card__visual">
+      <img class="direction-card__image" src={image} alt={imageAlt} width="800" height="600" loading="lazy" decoding="async" style={`object-position: ${imagePosition};`} />
+    </span>
+    <span class="direction-card__title"><h3>{title}</h3></span>
+  </a>
+) : (
+  <article class="card content-card">
+    <div class="content-card__visual">
+      <img class="card__image" src={image} alt={imageAlt} width="800" height="600" loading="lazy" decoding="async" />
+    </div>
+    <div class="card__body">
+      {meta && <p class="card__meta">{meta}</p>}
+      <h3>{title}</h3>
+      {summary && <p>{summary}</p>}
+      <TextLink href={href} label={title}>Подробнее</TextLink>
+    </div>
+  </article>
+)}
 <style>
   .content-card { display: grid; grid-template-rows: auto 1fr; }
   .content-card__visual { position: relative; margin: var(--space-3) var(--space-3) 0; overflow: hidden; border-radius: var(--radius-arch); }
   .content-card__visual::after { position: absolute; inset: 0; border: var(--border-subtle); border-radius: inherit; box-shadow: inset 0 -3rem 4rem rgb(5 5 6 / 20%); content: ''; pointer-events: none; }
   .content-card .card__body { align-content: start; }
   .content-card .text-link { margin-top: auto; padding-top: var(--space-1); }
+  .direction-card { display: grid; min-width: 0; grid-template-rows: auto minmax(8.5rem, 1fr); overflow: hidden; border: 1px solid var(--color-gold-radiant); border-radius: var(--radius-lg); background: linear-gradient(155deg, rgb(48 27 32 / 94%), rgb(9 9 10 / 98%)); box-shadow: var(--shadow-card), 0 0 1.25rem rgb(255 215 0 / 10%); color: var(--color-gold-radiant); text-decoration: none; transition: border-color var(--transition-fast), box-shadow var(--transition-slow), transform var(--transition-slow); }
+  .direction-card__visual { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-surface-deep); }
+  .direction-card__visual::after { position: absolute; inset: 0; border: 1px solid rgb(255 240 163 / 42%); border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0; box-shadow: inset 0 -3rem 4rem rgb(5 5 6 / 16%); content: ''; pointer-events: none; }
+  .direction-card__image { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9) brightness(0.9); transition: filter var(--transition-slow), transform var(--transition-slow); }
+  .direction-card__title { display: grid; min-width: 0; place-items: center; padding: var(--space-4); text-align: center; }
+  .direction-card h3 { color: inherit; font-family: var(--font-editorial); font-size: clamp(1.25rem, 1.25vw, 1.4375rem); font-weight: 600; line-height: 1.16; text-wrap: balance; }
+  .direction-card:hover { border-color: var(--color-gold-highlight); box-shadow: var(--shadow-card), 0 0 2rem rgb(255 215 0 / 20%); color: var(--color-gold-highlight); transform: translateY(-2px); }
+  .direction-card:hover .direction-card__image { filter: saturate(1) brightness(1); transform: scale(1.015); }
+  .direction-card:focus-visible { outline-color: var(--color-gold-highlight); box-shadow: var(--shadow-card), 0 0 0 3px rgb(255 215 0 / 16%), 0 0 2rem rgb(255 215 0 / 20%); }
 </style>

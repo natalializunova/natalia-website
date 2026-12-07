@@ -5,14 +5,16 @@ import Section from '../../components/layout/Section.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import ContentCard from '../../components/ui/ContentCard.astro';
 import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
-import { services } from '../../data/services';
+import { workDirections } from '../../data/work-directions';
 ---
-<BaseLayout title="Услуги и практики" description="Каталог будущих авторских услуг и практик Натальи Лизуновой." noindex>
+<BaseLayout title="Пространство личной работы" description="Индивидуальные расклады, календари, программные свечи и наборы для очищения пространства." noindex>
   <Breadcrumbs items={[{ label: 'Главная', href: '/' }, { label: 'Услуги и практики' }]} />
-  <PageHero eyebrow="Каталог" title="Услуги и практики" description="Архитектура каталога готова к наполнению. Представленные названия — редакционные заготовки, а не действующие предложения." />
-  <Section><PageContainer><div class="notice">До публикации каждой услуги необходимо подтвердить описание, формат, границы, длительность, стоимость и способ записи.</div><div class="grid grid--3 catalog-grid">{services.map((item) => <ContentCard href={`/services/${item.slug}/`} title={item.title} summary={item.summary} image={item.image} imageAlt={item.imageAlt} meta={item.eyebrow} />)}</div></PageContainer></Section>
+  <PageHero eyebrow="Услуги и практики" title="Пространство личной работы" description="Четыре актуальных направления для индивидуальной работы и авторских предметов." />
+  <Section><PageContainer><div class="grid directions-grid">{workDirections.map((item) => <ContentCard variant="direction" href={item.href} title={item.title} image={item.image} imageAlt={item.imageAlt} imagePosition={item.imagePosition} />)}</div></PageContainer></Section>
 </BaseLayout>
 
 <style>
-  .catalog-grid { margin-top: var(--space-6); }
+  .directions-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  @media (min-width: 42rem) { .directions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 75rem) { .directions-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>

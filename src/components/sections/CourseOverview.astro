@@ -1,319 +1,272 @@
 ---
+import { Image } from 'astro:assets';
 import type { Course } from '../../data/courses';
 import Button from '../ui/Button.astro';
 import AuthorSigil from '../ui/AuthorSigil.astro';
 import CourseAtmosphereMedia from '../ui/CourseAtmosphereMedia.astro';
+import DecorativeFrame from '../ui/DecorativeFrame.astro';
 import CourseInquiryForm from './CourseInquiryForm.astro';
 import mirrorImage from '../../assets/images/course/black-mirror-woman.png';
-import philosophyImage from '../../assets/images/course/inner-path.png';
-import elementsImage from '../../assets/images/course/living-elements.png';
-import candleImage from '../../assets/images/course/candle-magic.png';
-import protectionImage from '../../assets/images/course/protection-circle.png';
-import placeOfPowerImage from '../../assets/images/course/place-of-power.png';
+import altarImage from '../../assets/images/course/altar-portal-editorial-v1.png';
 
-interface Props {
-  course: Course;
-}
-
+interface Props { course: Course; }
 const { course } = Astro.props;
-const audience = course.faq[0];
-const practices = course.faq[1]?.practices ?? [];
-const practiceVisuals = [
-  { src: elementsImage, alt: 'Живой природный алтарь четырёх Стихий', variant: 'nature' as const, position: 'center' },
-  { src: candleImage, alt: 'Свечи для практики свечной магии', variant: 'candle' as const, position: 'center' },
-  { src: protectionImage, alt: 'Сакральный круг энергетической защиты', variant: 'protection' as const, position: 'center' },
-  { src: placeOfPowerImage, alt: 'Уединённое горное место Силы', variant: 'sanctuary' as const, position: 'center' },
+
+const traditions = [
+  ['Античная Греция', 'В античной Греции философ Эмпедокл говорил о четырёх «корнях» мира — земле, воде, воздухе и огне. Он объединил теории своих предшественников: Фалес считал, что всё вышло из Воды, Гераклит — из Огня, Анаксимен — из Воздуха. Эмпедокл решил, что правы все, просто элементов не один, а четыре. Позже эту идею развил Аристотель (добавив пятый элемент — Эфир) и врач Гиппократ, который связал четыре Стихии с четырьмя темпераментами человека. Эта концепция определяла европейскую науку и медицину почти две тысячи лет;'],
+  ['Библейские тексты', 'В библейских текстах Вода, Огонь, Ветер, Земля часто выступают образами очищения, испытания, жизни или присутствия Бога. Вода используется в крещении, Огонь и свечи — в богослужебной символике, ладан и дым благовоний — в церковном обряде;'],
+  ['Коран', 'В Коране природный мир — Земля, Вода, Ветер, Дождь, солнце и звёзды — представлен как знамение творения и повод для размышления о Боге;'],
+  ['Древний Египет', 'В Древнем Египте Стихии воспринимались как живые космические силы и конкретные божества, из взаимодействия которых возник и ежедневно поддерживается порядок (Маат) во Вселенной;'],
+  ['Зороастризм', 'В Зороастризме особое значение имеют Огонь, Вода и чистота природного мира и считаются чистыми творениями верховного бога Ахура Мазды. Огонь в зороастризме — это высший зримый образ Бога, воплощение света, тепла и Аши (космического закона истины, порядка и праведности). Вода стоит наравне с Огнем по степени святости и символизирует мудрость, плодородие и обновление;'],
+  ['Индийская философия', 'В индийской философии существует учение о пяти Великих элементах — Махабхутах: земле, воде, огне, воздуху и пространстве — Акаше, из которых, согласно индийской философии, состоит вся Вселенная, включая тело и разум человека. Оно встречается в Древних текстах, включая Упанишады;'],
+  ['Скандинавские мифы', 'В Скандинавских мифах Силы природы были живыми Богами, великанами и Духами, с которыми нужно было договариваться или сражаться. Здесь мир возникает из взаимодействия противоположных первозданных начал: льда Нифльхейма и огня Муспельхейма. Бог Один вырезал руны на деревянных плашках, что говорит о материальных элементах;'],
+  ['Славянские традиции', 'В Славянских традициях природные силы занимали так же важное место. Вода связывалась с очищением и переходом, огонь — с очагом, защитой и обновлением, земля — с плодородием и памятью рода. Существовали обряды, связанные с источниками, баней, полем, домашним очагом и календарными праздниками.'],
+];
+
+const glyphs = [
+  { name: 'Земля', key: 'earth', path: 'M12 12 L50 78 L88 12 Z', line: 'M25 35 H75' },
+  { name: 'Вода', key: 'water', path: 'M12 12 L50 78 L88 12 Z' },
+  { name: 'Воздух', key: 'air', path: 'M12 78 L50 12 L88 78 Z', line: 'M25 55 H75' },
+  { name: 'Огонь', key: 'fire', path: 'M12 78 L50 12 L88 78 Z' },
 ];
 ---
 
-<section class="course-hero" aria-labelledby="course-title">
-  <div class="container course-hero__grid">
-    <div class="course-hero__copy">
-      <p class="eyebrow">Авторский курс</p>
-      <h1 id="course-title">{course.title}</h1>
-      <p class="course-hero__lead">{course.summary}</p>
-      <div class="button-row">
-        <Button href="#course-inquiry">Хочу пройти курс</Button>
-        <Button href="#course-program" variant="ghost">Узнать о программе</Button>
+<div class="course-page">
+  <section class="course-hero" aria-labelledby="course-title">
+    <div class="container course-hero__grid">
+      <div class="course-hero__copy reveal reveal--copy">
+        <p class="eyebrow">Авторский курс Натальи Лизуновой</p>
+        <h1 id="course-title">Магия Стихий.<br />Путь к себе</h1>
+        <p class="course-hero__lead">Авторский курс «Магия Стихий. Путь к себе» предлагает познакомиться со Стихиями посредством теории и практики.</p>
+        <div class="button-row"><Button href="#course-practice">Познакомиться с курсом</Button></div>
       </div>
-      <p class="course-hero__note">Путь начинается с импульса, узнавания и действия — в собственном темпе, без готовых схем.</p>
+      <DecorativeFrame variant="arch" class="course-hero__visual reveal reveal--visual">
+        <CourseAtmosphereMedia src={mirrorImage} alt="Женщина смотрит в древнее чёрное зеркало" variant="mirror" position="center 42%" eager={true} />
+      </DecorativeFrame>
     </div>
-    <div class="course-hero__visual">
-      <CourseAtmosphereMedia
-        src={mirrorImage}
-        alt="Женщина смотрит в древнее чёрное зеркало"
-        variant="mirror"
-        position="center 42%"
-        eager={true}
-      />
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section course-philosophy" id="course-program" aria-labelledby="course-philosophy-title">
-  <div class="container course-philosophy__grid">
-    <div class="course-philosophy__heading">
-      <p class="eyebrow">Философия курса</p>
-      <h2 id="course-philosophy-title">Магия как состояние и способ видеть</h2>
-      <div class="course-philosophy__visual">
-        <CourseAtmosphereMedia
-          src={philosophyImage}
-          alt="Внутренний путь к свету и собственному знанию"
-          variant="journey"
-          position="center"
-        />
+  <section class="section course-practice" id="course-practice" aria-labelledby="course-practice-title">
+    <div class="container course-practice__grid">
+      <div class="course-practice__copy reveal">
+        <p class="eyebrow">Теория и живая практика</p>
+        <h2 id="course-practice-title">Пространство первого Алтаря</h2>
+        <div class="reading-copy">
+          <p>В ходе обучения я рассказываю о магии и Стихиях, как собрать первый Алтарь, для чего он нужен, как его активировать, что с ним дальше делать. Отдельные занятия посвящены травам и свечам, очищающим и защитным обрядам, созданию мешочка с травами, соли, свечи для дома и личных практик.</p>
+          <p>Суть курса — работа с собой и своим пространством посредством практических уроков со Стихиями.</p>
+        </div>
       </div>
+      <figure class="altar-art reveal" aria-labelledby="altar-caption">
+        <span class="altar-art__glow" aria-hidden="true"></span>
+        <Image src={altarImage} alt="Золотой портал в лес, перед которым расположен деревянный Алтарь со свечами, кристаллами, чашей воды, травами, солью, перьями и благовониями" widths={[480, 720, 960, 1084]} sizes="(min-width: 64rem) 46vw, 100vw" format="webp" quality={88} loading="lazy" />
+        <figcaption id="altar-caption">Алтарь как место внимания, намерения и связи со Стихиями</figcaption>
+      </figure>
     </div>
-    <div class="course-philosophy__copy">
-      <p>{course.authorParagraphs[2]}</p>
-      <p>{course.authorParagraphs[4]}</p>
-      <blockquote>
-        <span aria-hidden="true">“</span>
-        <p>Магия — это умение увидеть свое бытие. Это касание материи Духом.</p>
-      </blockquote>
-      <p>{course.authorParagraphs[5]}</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section course-practices" aria-labelledby="course-practices-title">
-  <div class="container">
-    <div class="section-heading section-heading--split">
-      <div>
-        <p class="eyebrow">Практики курса</p>
-        <h2 id="course-practices-title">Четыре направления работы</h2>
+  <section class="path-question" aria-labelledby="path-question-title">
+    <div class="narrow path-question__inner reveal">
+      <div class="path-question__sigil" aria-hidden="true"><AuthorSigil width="clamp(8rem, 18vw, 13rem)" opacity={0.2} variant="radiant" alt="" /></div>
+      <p class="eyebrow">Путь к внутренней опоре</p>
+      <p>Пусть к себе начинается не с поиска Силы вовне, а с честного вопроса к себе:</p>
+      <h2 id="path-question-title">«какое пространство я хочу для себя создать?»</h2>
+      <p>Именно с внимания к себе и начинается путь к своей внутренней опоре.</p>
+    </div>
+  </section>
+
+  <section class="section elements-story" aria-labelledby="elements-title">
+    <div class="container elements-story__grid">
+      <div class="elements-story__copy reveal">
+        <p class="eyebrow">Четыре первоэлемента</p>
+        <h2 id="elements-title">Язык мира и человека</h2>
+        <p>Стихии — это не только символы Древних учений. Это язык, на котором человек веками говорил о сотворении мира и о самом себе. Земля напоминает об опоре и границах, вода — о чувствах и интуиции, воздух — о дыхании и мысли, огонь — о Воле и трансформации.</p>
       </div>
-      <p class="lead">Практики выстроены вокруг Стихий, огня, личных границ и собственного места Силы.</p>
-    </div>
-
-    <div class="course-practices__grid">
-      {practices.map((practice, index) => (
-        <article class="course-practice">
-          <div class="course-practice__visual">
-            <CourseAtmosphereMedia
-              src={practiceVisuals[index].src}
-              alt={practiceVisuals[index].alt}
-              variant={practiceVisuals[index].variant}
-              position={practiceVisuals[index].position}
-              eager={true}
-            />
-            <span class="course-practice__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <div class="element-system reveal" aria-label="Алхимические символы Земли, Воды, Воздуха и Огня">
+        <span class="element-system__circle" aria-hidden="true"></span><span class="element-system__diamond" aria-hidden="true"></span>
+        <div class="element-system__sigil"><AuthorSigil width="clamp(5.5rem, 10vw, 7.5rem)" variant="radiant" alt="Авторский сигил Натальи Лизуновой в центре четырёх Стихий" /></div>
+        {glyphs.map((glyph) => (
+          <div class:list={['element-glyph', `element-glyph--${glyph.key}`]}>
+            <svg viewBox="0 0 100 90" aria-hidden="true"><path d={glyph.path} />{glyph.line && <path d={glyph.line} />}</svg><span>{glyph.name}</span>
           </div>
-          <div class="course-practice__copy">
-            <h3>{practice.title.replace(/\.$/, '')}</h3>
-            <p>{practice.description}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <div class="course-outcomes">
-      <div>
-        <p class="eyebrow">В результате</p>
-        <h2>Пройдя курс, вы научитесь:</h2>
-      </div>
-      <div>
-        <ul>{course.outcomes.map((outcome) => <li>{outcome}</li>)}</ul>
-        <p class="course-outcomes__result">{course.result}</p>
+        ))}
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section course-audience" aria-labelledby="course-audience-title">
-  <div class="container course-audience__grid">
-    <div class="course-audience__intro">
-      <p class="eyebrow">Для кого этот курс</p>
-      <h2 id="course-audience-title">Когда прежний сценарий больше не подходит</h2>
-      <div class="course-audience__themes" aria-label="Ключевые темы">
-        <span>Поиск своего пути</span>
-        <span>Потребность в переменах</span>
-        <span>Понимание себя</span>
-        <span>Внутренняя целостность</span>
+  <section class="section traditions" aria-labelledby="traditions-title">
+    <div class="container traditions__grid">
+      <div class="traditions__heading reveal">
+        <p class="eyebrow">Стихии в мировых культурах</p>
+        <h2 id="traditions-title">Восемь глав одной древней книги</h2>
+        <p>В разных культурах эти понятия складывались по-разному, и ни одна система не объясняет их единственным способом, но исток един, это первоэлементы.</p>
+      </div>
+      <div class="traditions__book reveal">
+        {traditions.map(([title, text], index) => (
+          <details class="tradition" name="course-traditions" open={index === 0}>
+            <summary><span class="tradition__number">{String(index + 1).padStart(2, '0')}</span><span>{title}</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <div class="tradition__body"><p>{text}</p></div>
+          </details>
+        ))}
       </div>
     </div>
-    <div class="course-audience__copy">
-      {audience.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section course-author" aria-labelledby="course-author-title">
-  <div class="container course-author__grid">
-    <div class="course-author__emblem" aria-hidden="true">
-      <AuthorSigil width="clamp(12rem, 26vw, 20rem)" animationEnabled={true} variant="radiant" alt="" />
-      <span class="course-author__orbit"></span>
-    </div>
-    <div class="course-author__copy">
-      <p class="eyebrow">Авторский подход</p>
-      <h2 id="course-author-title">Опыт, пропущенный через себя</h2>
-      <p>{course.authorParagraphs[0]}</p>
-      <p>{course.authorParagraphs[1]}</p>
-      <blockquote>«В магии нет волшебной таблетки»</blockquote>
-      <p>{course.authorParagraphs[3]}</p>
-    </div>
-  </div>
-</section>
-
-<section class="section course-faq" aria-labelledby="course-faq-title">
-  <div class="narrow">
-    <div class="section-heading">
-      <p class="eyebrow">Подробнее о программе</p>
-      <h2 id="course-faq-title">Вопросы о курсе</h2>
-    </div>
-    <div class="course-faq__list">
-      {course.faq.map((item, index) => (
-        <details class="course-faq__item" name="course-faq">
-          <summary>
-            <span class="course-faq__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-            <span>{item.question}</span>
-            <span class="course-faq__icon" aria-hidden="true"></span>
-          </summary>
-          <div class="course-faq__answer">
-            {item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-            {item.intro && <p>{item.intro}</p>}
-            {item.practices && (
-              <ul>{item.practices.map((practice) => <li><strong>{practice.title}</strong> {practice.description}</li>)}</ul>
-            )}
+  <section class="section course-program" id="course-program" aria-labelledby="course-program-title">
+    <div class="container">
+      <div class="course-program__heading reveal">
+        <div><p class="eyebrow">Программа и участие</p><h2 id="course-program-title">То, что уже входит в путь</h2></div>
+        <p>Существующая программа, авторский подход и условия сохранены без вымышленных сроков или стоимости.</p>
+      </div>
+      <div class="course-program__chapters reveal">
+        <details class="program-chapter" open>
+          <summary><span>Практики и результат</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+          <div class="program-chapter__body">
+            {course.faq[1]?.intro && <p>{course.faq[1].intro}</p>}
+            <ol>{course.faq[1]?.practices?.map((practice) => <li><strong>{practice.title}</strong> {practice.description}</li>)}</ol>
+            <h3>Пройдя курс, вы научитесь:</h3>
+            <ul>{course.outcomes.map((outcome) => <li>{outcome}</li>)}</ul>
+            <p class="program-result">{course.result}</p>
           </div>
         </details>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="section course-inquiry" id="course-inquiry" aria-labelledby="course-inquiry-title">
-  <div class="container course-inquiry__grid">
-    <div class="course-inquiry__copy">
-      <p class="eyebrow">Сделать первый шаг</p>
-      <h2 id="course-inquiry-title">Готовы сделать первый шаг к своей Силе?</h2>
-      <p>Если вы хотите узнать больше об авторском курсе или принять участие, оставьте заявку. Мы свяжемся с вами и расскажем подробнее.</p>
-      <div class="button-row">
-        <Button href="#course-form">Хочу участвовать в курсе</Button>
-        <Button href="#course-form" variant="ghost">Задать вопрос о курсе</Button>
+        <details class="program-chapter">
+          <summary><span>Авторский подход</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+          <div class="program-chapter__body author-copy">{course.authorParagraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </details>
+        <details class="program-chapter">
+          <summary><span>Для кого этот курс</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+          <div class="program-chapter__body">{course.faq[0]?.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+        </details>
+        <details class="program-chapter">
+          <summary><span>Формат и условия</span><span class="disclosure-icon" aria-hidden="true"></span></summary>
+          <div class="program-chapter__body">
+            <div class="module-list">{course.modules.map((module, index) => <article><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{module.title}</h3><p>{module.description}</p></div></article>)}</div>
+            <dl class="course-facts"><div><dt>Формат</dt><dd>{course.format}</dd></div><div><dt>Продолжительность</dt><dd>{course.duration}</dd></div><div><dt>Стоимость</dt><dd>{course.price}</dd></div></dl>
+          </div>
+        </details>
       </div>
-      <p class="course-inquiry__philosophy">{course.closingParagraphs[0]}</p>
-      <p class="course-inquiry__invitation">{course.closingParagraphs[1]}</p>
-      <p class="course-inquiry__signature">{course.closingParagraphs[2]}</p>
     </div>
-    <div class="course-inquiry__form">
-      <CourseInquiryForm />
+  </section>
+
+  <section class="course-closing" aria-labelledby="course-closing-title">
+    <div class="narrow course-closing__inner reveal">
+      <div class="ornament" aria-hidden="true"><span></span></div><AuthorSigil width="clamp(6rem, 13vw, 9rem)" variant="radiant" />
+      <p class="eyebrow">Заключительное обращение</p><h2 id="course-closing-title">Мудрость, Сила и внутренняя опора</h2>
+      <p>Как видите, независимо от эпохи и культуры, человек всегда смотрел на мир через призму первоэлементов. Стихии — всегда были для человека источником Мудрости, Силы и исцеления, это универсальный ключ к пониманию законов природы и собственной Души. Сегодня нам не нужно изобретать этот язык заново — достаточно вспомнить его и научиться применять в повседневной жизни. Пусть этот курс станет для вас безопасным пространством, где через взаимодействие с Огнём, Водой, Землёй и Воздухом вы заново познакомитесь с собой, укрепите свои границы и создадите свой собственный, живой источник внутренней Силы и опоры.</p>
+      <div class="button-row"><Button href="#course-inquiry">Присоединиться к курсу</Button></div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="section course-inquiry" id="course-inquiry" aria-labelledby="course-inquiry-title">
+    <div class="container course-inquiry__grid">
+      <div class="course-inquiry__copy reveal"><p class="eyebrow">Связаться с автором</p><h2 id="course-inquiry-title">Узнать о начале обучения</h2><p>Оставьте заявку, чтобы узнать актуальные условия участия или задать вопрос о курсе.</p></div>
+      <div class="course-inquiry__form reveal"><CourseInquiryForm /></div>
+    </div>
+  </section>
+</div>
 
 <style>
-  .course-hero { position: relative; overflow: hidden; padding-block: var(--section-space-compact) var(--section-space); background: radial-gradient(circle at 18% 18%, rgb(84 35 47 / 30%), transparent 30rem), radial-gradient(circle at 82% 48%, rgb(181 154 101 / 7%), transparent 32rem), linear-gradient(115deg, rgb(7 6 8 / 98%), rgb(17 14 17 / 94%)); }
-  .course-hero::before { position: absolute; right: var(--page-gutter); bottom: 0; left: var(--page-gutter); height: 1px; background: linear-gradient(90deg, transparent, rgb(181 154 101 / 42%), transparent); content: ''; pointer-events: none; }
-  .course-hero__grid { position: relative; display: grid; gap: var(--content-gap); align-items: center; }
-  .course-hero__copy { z-index: 1; width: min(100%, var(--column-copy-max)); justify-self: start; }
-  .course-hero h1 { max-width: 10ch; font-size: var(--text-h1); }
-  .course-hero__lead { max-width: var(--measure-lead); margin-top: var(--space-5); color: var(--color-sand); font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.5; }
-  .course-hero__note { max-width: var(--measure-body); margin-top: var(--space-4); color: var(--color-muted); line-height: 1.72; }
-  .course-hero__visual { position: relative; min-height: clamp(30rem, 66vw, 45rem); overflow: hidden; border: var(--border-subtle); border-radius: var(--radius-arch); background: rgb(5 5 6 / 92%); box-shadow: var(--shadow-frame); }
-  .course-hero__visual :global(.course-media) { height: 100%; min-height: inherit; }
-
-  .course-philosophy,
-  .course-practices,
-  .course-audience,
-  .course-author,
-  .course-faq,
-  .course-inquiry { border: 0; }
-  .course-philosophy { background: radial-gradient(circle at 88% 26%, rgb(84 35 47 / 18%), transparent 28rem), linear-gradient(180deg, transparent, rgb(24 20 22 / 40%), transparent); }
-  .course-philosophy__grid { display: grid; gap: var(--content-gap); }
-  .course-philosophy__heading { align-self: start; }
-  .course-philosophy__heading h2 { max-width: 12ch; }
-  .course-philosophy__visual { min-height: clamp(20rem, 36vw, 28rem); margin-top: var(--space-6); overflow: hidden; border: var(--border-subtle); border-radius: var(--radius-arch); box-shadow: var(--shadow-frame); }
-  .course-philosophy__visual :global(.course-media) { min-height: inherit; }
-  .course-philosophy__copy { display: grid; width: min(100%, var(--column-copy-max)); gap: var(--text-flow-gap); justify-self: start; color: var(--color-muted); line-height: 1.76; }
-  .course-philosophy__copy p { white-space: pre-line; }
-  .course-philosophy blockquote { position: relative; margin: var(--space-3) 0; padding: var(--space-5) 0 var(--space-5) var(--space-7); border: 0; background: transparent; }
-  .course-philosophy blockquote::before { position: absolute; top: 50%; left: 0; width: clamp(2rem, 4vw, 3.75rem); height: 1px; background: linear-gradient(90deg, var(--color-gold-muted), transparent); content: ''; }
-  .course-philosophy blockquote > span { display: none; }
-  .course-philosophy blockquote p { position: relative; color: var(--color-sand); font-family: var(--font-display); font-size: var(--text-quote); font-style: italic; line-height: 1.45; }
-
-  .course-practices { background: radial-gradient(circle at 70% 24%, rgb(181 154 101 / 6%), transparent 34rem), linear-gradient(180deg, rgb(17 15 17 / 48%), rgb(28 25 27 / 64%) 50%, rgb(16 15 17 / 46%)); }
-  .course-practices__grid { display: grid; gap: var(--content-gap); }
-  .course-practice { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: var(--border-subtle); border-radius: var(--radius-lg); background: linear-gradient(155deg, rgb(31 27 29 / 94%), rgb(14 13 15 / 98%)); box-shadow: var(--shadow-card); }
-  .course-practice__visual { position: relative; min-height: 19rem; margin: var(--space-3) var(--space-3) 0; overflow: hidden; border-radius: var(--radius-arch); background: var(--color-black); }
-  .course-practice__visual :global(.course-media) { min-height: inherit; }
-  .course-practice__number { position: absolute; top: var(--space-5); left: var(--space-5); z-index: 2; color: var(--color-gold); font-size: var(--text-xs); letter-spacing: 0.14em; }
-  .course-practice__copy { display: grid; gap: var(--space-4); align-content: start; padding: clamp(var(--space-5), 3vw, var(--space-6)); }
-  .course-practice__copy p { color: var(--color-muted); line-height: 1.75; }
-  .course-outcomes { display: grid; gap: var(--content-gap); margin-top: var(--section-space-compact); padding: clamp(var(--space-5), 3.5vw, var(--space-7)); border: var(--border-subtle); border-radius: var(--radius-lg); background: linear-gradient(135deg, rgb(181 154 101 / 8%), transparent 42%), rgb(9 9 10 / 58%); box-shadow: var(--shadow-card); }
-  .course-outcomes ul { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-  .course-outcomes li { position: relative; padding-left: var(--space-5); color: var(--color-text); line-height: 1.72; }
-  .course-outcomes li::before { position: absolute; top: 0.65em; left: 0; width: 0.42rem; height: 0.42rem; border: 1px solid var(--color-gold); content: ''; transform: rotate(45deg); }
-  .course-outcomes__result { margin-top: var(--space-6); padding-top: var(--space-5); border-top: var(--border-default); color: var(--color-sand); font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.6; }
-
-  .course-audience { background: radial-gradient(circle at 15% 55%, rgb(149 90 67 / 14%), transparent 32rem), linear-gradient(180deg, rgb(20 18 20 / 40%), rgb(28 25 27 / 58%), rgb(17 15 17 / 42%)); }
-  .course-audience__grid { display: grid; gap: var(--content-gap); }
-  .course-audience__intro h2 { max-width: 13ch; }
-  .course-audience__themes { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
-  .course-audience__themes span { padding: var(--space-2) var(--space-3); border: var(--border-subtle); color: var(--color-sand); font-size: var(--text-xs); letter-spacing: 0.06em; }
-  .course-audience__copy { display: grid; width: min(100%, var(--column-copy-max)); gap: var(--text-flow-gap); align-content: center; justify-self: start; color: var(--color-muted); line-height: 1.76; }
-  .course-audience__copy p:first-child { color: var(--color-text); font-family: var(--font-display); font-size: var(--text-lg); }
-
-  .course-author { overflow: hidden; background: radial-gradient(circle at 25% 48%, rgb(84 35 47 / 14%), transparent 30rem); }
-  .course-author__grid { display: grid; gap: var(--content-gap); align-items: center; }
-  .course-author__emblem { position: relative; display: grid; min-height: 25rem; place-items: center; background: radial-gradient(circle, rgb(84 35 47 / 26%), transparent 60%); }
-  .course-author__orbit { position: absolute; width: min(85%, 25rem); aspect-ratio: 1; border: 1px solid rgb(181 154 101 / 20%); border-radius: 50%; }
-  .course-author__orbit::before,
-  .course-author__orbit::after { position: absolute; inset: 11%; border: 1px solid rgb(181 154 101 / 12%); content: ''; transform: rotate(45deg); }
-  .course-author__orbit::after { transform: rotate(67.5deg); }
-  .course-author__copy { display: grid; width: min(100%, var(--column-copy-max)); gap: var(--text-flow-gap); justify-self: start; color: var(--color-muted); line-height: 1.76; }
-  .course-author__copy blockquote { margin: var(--space-3) 0; color: var(--color-gold-bright); font-family: var(--font-display); font-size: var(--text-h3); line-height: var(--leading-heading); }
-
-  .course-faq { background: linear-gradient(180deg, rgb(18 16 18 / 44%), rgb(29 27 28 / 66%), rgb(17 15 17 / 44%)); }
-  .course-faq__list { border-top: var(--border-default); }
-  .course-faq__item { border-bottom: var(--border-default); }
-  .course-faq__item summary { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4); align-items: center; padding-block: var(--space-5); cursor: pointer; font-family: var(--font-display); font-size: var(--text-lg); list-style: none; }
-  .course-faq__item summary::-webkit-details-marker { display: none; }
-  .course-faq__number { color: var(--color-gold-muted); font-family: var(--font-body); font-size: var(--text-xs); letter-spacing: 0.14em; }
-  .course-faq__icon { position: relative; width: 1rem; height: 1rem; color: var(--color-gold); }
-  .course-faq__icon::before,
-  .course-faq__icon::after { position: absolute; top: 50%; left: 50%; width: 100%; height: 1px; background: currentColor; content: ''; transform: translate(-50%, -50%); transition: transform var(--transition), opacity var(--transition); }
-  .course-faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
-  .course-faq__item[open] .course-faq__icon::after { opacity: 0; transform: translate(-50%, -50%) rotate(0); }
-  .course-faq__item[open] summary { color: var(--color-gold-bright); }
-  .course-faq__answer { display: grid; gap: var(--space-4); max-width: var(--measure-body); padding: 0 0 var(--space-6) clamp(var(--space-6), 5vw, var(--space-7)); color: var(--color-muted); line-height: 1.72; animation: faq-reveal 220ms ease-out; }
-  .course-faq__answer ul { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-  .course-faq__answer li { padding-left: var(--space-4); border-left: 1px solid var(--color-gold-muted); }
-  .course-faq__answer strong { color: var(--color-gold-bright); font-weight: 600; }
-
-  .course-inquiry { background: radial-gradient(circle at 18% 12%, rgb(84 35 47 / 32%), transparent 30rem), linear-gradient(120deg, var(--color-black), var(--color-surface-soft)); }
-  .course-inquiry__grid { display: grid; gap: var(--content-gap); align-items: start; }
-  .course-inquiry__copy { display: grid; width: min(100%, var(--column-copy-max)); gap: var(--text-flow-gap); justify-self: start; color: var(--color-muted); line-height: 1.74; }
-  .course-inquiry__copy h2 { max-width: 12ch; }
-  .course-inquiry__philosophy { margin-top: var(--space-4); padding-top: var(--space-5); border-top: var(--border-default); color: var(--color-sand); font-family: var(--font-display); font-size: var(--text-lg); }
-  .course-inquiry__invitation { color: var(--color-gold-bright); font-family: var(--font-display); font-size: var(--text-lg); }
-  .course-inquiry__signature { color: var(--color-gold); font-family: var(--font-display); font-size: var(--text-lg); font-style: italic; }
-  .course-inquiry__form { padding: clamp(var(--space-5), 3vw, var(--space-6)); border: var(--border-subtle); border-radius: var(--radius-lg); background: linear-gradient(155deg, rgb(22 19 21 / 82%), rgb(8 8 9 / 78%)); box-shadow: var(--shadow-card); }
-
-  @keyframes faq-reveal { from { opacity: 0; transform: translateY(-0.35rem); } to { opacity: 1; transform: translateY(0); } }
-
-  @media (min-width: 48rem) {
-    .course-practices__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .course-outcomes { grid-template-columns: 0.8fr 1.2fr; }
+  .course-page { overflow: clip; background: radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--color-surface-burgundy) 38%, transparent), transparent 28rem), radial-gradient(circle at 12% 54%, color-mix(in srgb, var(--color-surface-burgundy-deep) 28%, transparent), transparent 34rem), linear-gradient(180deg, var(--color-bg-editorial), var(--color-surface-burgundy) 44%, var(--color-bg-editorial)); color: var(--color-text-editorial); }
+  .course-page h1, .course-page h2, .course-page h3 { color: var(--color-heading-editorial); font-family: var(--font-editorial); font-weight: 500; }
+  .course-page .eyebrow { color: var(--color-gold-editorial); }
+  .course-page .section { border: 0; }
+  .course-hero { position: relative; min-height: calc(100svh - var(--header-height)); padding-block: var(--space-2) var(--hero-edge-space); overflow: hidden; }
+  .course-hero::after { position: absolute; right: var(--page-gutter); bottom: 0; left: var(--page-gutter); height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold-editorial), transparent); content: ''; opacity: 0.54; }
+  .course-hero__grid { display: grid; min-height: calc(100svh - var(--header-height) - var(--space-2) - var(--hero-edge-space)); align-items: center; gap: var(--hero-block-gap); }
+  .course-hero__copy { position: relative; z-index: 2; display: grid; width: min(100%, var(--column-copy-max)); align-content: center; }
+  .course-hero h1 { max-width: var(--measure-heading); color: var(--color-gold-radiant); font-size: clamp(2.5rem, 3.5vw, 3rem); line-height: var(--leading-display); }
+  .course-hero__lead { max-width: var(--measure-lead); margin-top: var(--space-5); color: var(--color-text-editorial); font-family: var(--font-reading); font-size: var(--text-base); line-height: var(--leading-body); }
+  .course-hero .button-row { margin-top: var(--space-6); }
+  .course-hero :global(.button), .course-closing :global(.button) { border-color: var(--color-gold-radiant); background: linear-gradient(135deg, var(--color-gold-highlight), var(--color-gold-radiant) 44%, var(--color-gold-editorial)); box-shadow: var(--shadow-focus); }
+  .course-hero__visual { width: min(100%, var(--author-portrait-max)); min-height: min(76svh, 42rem); justify-self: center; border: var(--border-emphasis); background: var(--color-surface-deep); box-shadow: var(--shadow-frame); }
+  .course-hero__visual :global(.course-media) { min-height: inherit; }
+  .course-hero__visual :global(.course-media::after) { display: none; }
+  .course-practice { background: radial-gradient(circle at 76% 42%, rgb(245 197 66 / 8%), transparent 30rem); }
+  .course-practice__grid, .elements-story__grid, .course-inquiry__grid { display: grid; align-items: center; gap: var(--layout-column-gap); }
+  .course-practice__copy, .elements-story__copy, .course-inquiry__copy { display: grid; width: min(100%, var(--column-copy-max)); gap: var(--space-4); }
+  .course-practice h2, .elements-story h2, .course-inquiry h2, .course-program h2, .traditions h2 { max-width: 15ch; font-size: clamp(1.875rem, 2.4vw, 2.25rem); }
+  .reading-copy, .elements-story__copy > p:last-child, .course-inquiry__copy > p:last-child { color: var(--color-muted-editorial); font-family: var(--font-reading); font-size: var(--text-base); line-height: var(--leading-body); }
+  .reading-copy { display: grid; gap: var(--space-5); margin-top: var(--space-2); }
+  .altar-art { position: relative; width: min(100%, 34rem); margin: 0; justify-self: center; }
+  .altar-art__glow { position: absolute; inset: 10% 4% 6%; border-radius: 44%; background: radial-gradient(circle, rgb(255 215 0 / 20%), transparent 66%); filter: blur(2rem); }
+  .altar-art :global(img) { position: relative; z-index: 1; width: 100%; height: auto; filter: saturate(1.03) contrast(1.03); }
+  .altar-art figcaption { position: relative; z-index: 2; max-width: 34ch; margin: var(--space-3) auto 0; color: var(--color-muted-editorial); font-family: var(--font-editorial); font-size: var(--text-sm); font-style: italic; text-align: center; }
+  .path-question { position: relative; padding-block: var(--section-space-compact); background: radial-gradient(circle at center, rgb(255 215 0 / 8%), rgb(84 35 47 / 12%) 30%, transparent 68%); text-align: center; }
+  .path-question::before, .path-question::after { position: absolute; top: 50%; width: 23%; height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold-antique)); content: ''; opacity: .56; }
+  .path-question::before { left: 0; } .path-question::after { right: 0; transform: rotate(180deg); }
+  .path-question__inner { position: relative; display: grid; gap: var(--space-4); justify-items: center; }
+  .path-question__sigil { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; transform: translate(-50%, -50%); }
+  .path-question .eyebrow { position: relative; justify-content: center; margin: 0; }
+  .path-question__inner > p:not(.eyebrow) { position: relative; max-width: var(--measure-body); color: var(--color-muted-editorial); font-family: var(--font-reading); line-height: var(--leading-body); }
+  .path-question h2 { position: relative; max-width: 26ch; color: var(--color-gold-radiant); font-size: clamp(1.75rem, 2.5vw, 2.125rem); font-style: italic; text-shadow: 0 0 1.5rem rgb(255 215 0 / 14%); }
+  .elements-story { background: radial-gradient(circle at 73% 50%, rgb(84 35 47 / 22%), transparent 31rem); }
+  .element-system { position: relative; display: grid; width: min(88vw, 32rem); aspect-ratio: 1; justify-self: center; place-items: center; }
+  .element-system__circle { position: absolute; inset: 14%; border: 1px solid rgb(245 197 66 / 46%); border-radius: 50%; box-shadow: inset 0 0 3rem rgb(255 215 0 / 4%); }
+  .element-system__circle::before { position: absolute; inset: 16%; border: 1px solid rgb(168 129 60 / 32%); border-radius: 50%; content: ''; }
+  .element-system__diamond { position: absolute; inset: 26%; border: 1px solid rgb(245 197 66 / 28%); transform: rotate(45deg); }
+  .element-system__sigil { position: relative; z-index: 2; }
+  .element-glyph { position: absolute; z-index: 3; display: grid; width: clamp(4.25rem, 10vw, 5.75rem); gap: var(--space-1); place-items: center; color: var(--color-gold-radiant); }
+  .element-glyph svg { width: 58%; overflow: visible; fill: none; stroke: currentColor; stroke-linejoin: round; stroke-width: 3; filter: drop-shadow(0 0 .35rem rgb(255 215 0 / 22%)); }
+  .element-glyph span { color: var(--color-gold-editorial-light); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .element-glyph--earth { top: 1%; left: 50%; transform: translateX(-50%); } .element-glyph--water { top: 50%; right: -1%; transform: translateY(-50%); } .element-glyph--air { bottom: 1%; left: 50%; transform: translateX(-50%); } .element-glyph--fire { top: 50%; left: -1%; transform: translateY(-50%); }
+  .traditions { background: linear-gradient(180deg, rgb(8 8 9 / 28%), rgb(48 27 32 / 58%), rgb(8 8 9 / 32%)); }
+  .traditions__grid { display: grid; gap: var(--layout-column-gap); align-items: start; }
+  .traditions__heading { display: grid; gap: var(--space-4); }
+  .traditions__heading > p:last-child, .course-program__heading > p { max-width: var(--measure-body); color: var(--color-muted-editorial); font-family: var(--font-reading); line-height: var(--leading-body); }
+  .traditions__book { border-block: 1px solid rgb(245 197 66 / 32%); }
+  .tradition, .program-chapter { border-bottom: 1px solid rgb(168 129 60 / 24%); }
+  .tradition:last-child, .program-chapter:last-child { border-bottom: 0; }
+  .tradition summary, .program-chapter summary { display: grid; min-height: var(--size-touch-target); grid-template-columns: auto 1fr auto; gap: var(--space-4); align-items: center; padding-block: var(--space-4); color: var(--color-heading-editorial); cursor: pointer; font-family: var(--font-editorial); font-size: var(--text-lg); list-style: none; }
+  .program-chapter summary { grid-template-columns: 1fr auto; padding: var(--space-5); }
+  summary::-webkit-details-marker { display: none; }
+  .tradition__number { color: var(--color-gold-antique); font-family: var(--font-body); font-size: var(--text-xs); letter-spacing: var(--tracking-label); }
+  .disclosure-icon { position: relative; width: 1rem; height: 1rem; color: var(--color-gold-editorial); }
+  .disclosure-icon::before, .disclosure-icon::after { position: absolute; top: 50%; left: 50%; width: 100%; height: 1px; background: currentColor; content: ''; transform: translate(-50%, -50%); transition: opacity var(--transition-fast), transform var(--transition-fast); }
+  .disclosure-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  details[open] .disclosure-icon::after { opacity: 0; transform: translate(-50%, -50%); }
+  details[open] summary { color: var(--color-gold-radiant); }
+  .tradition__body { padding: 0 0 var(--space-5) calc(var(--space-6) + var(--space-4)); }
+  .tradition__body p { max-width: var(--measure-wide); color: var(--color-muted-editorial); font-family: var(--font-reading); line-height: var(--leading-body); }
+  .course-program { background: radial-gradient(circle at 15% 24%, rgb(245 197 66 / 6%), transparent 28rem); }
+  .course-program__heading { display: grid; gap: var(--layout-column-gap); margin-bottom: var(--space-7); }
+  .course-program__chapters { border: 1px solid rgb(245 197 66 / 25%); background: linear-gradient(145deg, rgb(33 19 22 / 68%), rgb(8 8 9 / 82%)); box-shadow: var(--shadow-card); }
+  .program-chapter__body { display: grid; max-width: var(--measure-wide); gap: var(--space-5); padding: 0 var(--space-5) var(--space-6); color: var(--color-muted-editorial); font-family: var(--font-reading); line-height: var(--leading-body); }
+  .program-chapter__body ul, .program-chapter__body ol { display: grid; gap: var(--space-4); margin: 0; padding-left: var(--space-5); }
+  .program-chapter__body strong { color: var(--color-heading-editorial); }
+  .program-result { padding-top: var(--space-5); border-top: 1px solid rgb(168 129 60 / 32%); color: var(--color-gold-editorial-light); font-family: var(--font-editorial); font-size: var(--text-lg); }
+  .author-copy p { white-space: pre-line; }
+  .module-list { display: grid; gap: var(--space-5); }
+  .module-list article { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); }
+  .module-list article > span { color: var(--color-gold-antique); font-family: var(--font-body); font-size: var(--text-xs); letter-spacing: var(--tracking-label); }
+  .module-list h3 { margin-bottom: var(--space-2); font-size: var(--text-lg); }
+  .course-facts { display: grid; margin: 0; border-top: 1px solid rgb(168 129 60 / 28%); }
+  .course-facts div { display: grid; gap: var(--space-2); padding-block: var(--space-4); border-bottom: 1px solid rgb(168 129 60 / 22%); }
+  .course-facts dt { color: var(--color-gold-editorial); font-family: var(--font-body); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; } .course-facts dd { margin: 0; }
+  .course-closing { position: relative; padding-block: var(--section-space); background: radial-gradient(circle at center, rgb(255 215 0 / 8%), rgb(84 35 47 / 13%) 35%, transparent 68%); }
+  .course-closing__inner { display: grid; gap: var(--space-4); justify-items: center; text-align: center; }
+  .course-closing .eyebrow { justify-content: center; margin: 0; }
+  .course-closing h2 { max-width: 22ch; color: var(--color-gold-radiant); font-size: clamp(2rem, 3vw, 2.75rem); text-shadow: 0 0 2rem rgb(255 215 0 / 14%); }
+  .course-closing__inner > p:last-of-type { max-width: var(--measure-wide); color: var(--color-muted-editorial); font-family: var(--font-reading); line-height: var(--leading-body); }
+  .course-closing .button-row { justify-content: center; margin-top: var(--space-4); }
+  .course-inquiry { background: linear-gradient(120deg, rgb(8 8 9 / 98%), rgb(33 19 22 / 92%)); }
+  .course-inquiry__form { padding: var(--space-5); border: 1px solid rgb(245 197 66 / 24%); background: rgb(8 8 9 / 44%); box-shadow: var(--shadow-card); }
+  .reveal { animation: reveal-up 620ms ease both; } .reveal--copy { animation-delay: 80ms; } .reveal--visual { animation-delay: 160ms; }
+  @keyframes reveal-up { from { opacity: 0; transform: translateY(var(--space-5)); } to { opacity: 1; transform: none; } }
+  @media (min-width: 54rem) {
+    .course-hero__grid, .course-practice__grid, .elements-story__grid, .course-inquiry__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .course-hero__grid { transform: translateY(calc(-1 * var(--space-5))); }
+    .course-hero__copy { justify-self: end; }
+    .course-hero__visual { justify-self: start; }
+    .course-practice__copy, .elements-story__copy { padding-left: var(--space-5); }
+    .traditions__grid { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); }
+    .traditions__heading { position: sticky; top: calc(var(--header-height) + var(--space-5)); }
+    .course-program__heading { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+    .course-facts div { grid-template-columns: 11rem 1fr; gap: var(--space-4); }
   }
-
-  @media (min-width: 64rem) {
-    .course-hero__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .course-philosophy__grid,
-    .course-audience__grid,
-    .course-author__grid,
-    .course-inquiry__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .course-practice { min-height: 100%; }
+  @media (max-width: 53.99rem) {
+    .course-hero { min-height: auto; padding-block: var(--space-2) var(--space-7); } .course-hero__grid { min-height: 0; gap: var(--space-6); transform: none; }
+    .course-hero__copy { order: 1; } .course-hero__visual { width: min(92vw, 30rem); min-height: min(58svh, 31rem); order: 0; }
+    .altar-art { width: min(92vw, 34rem); } .tradition__body { padding-left: 0; }
   }
-
-  @media (max-width: 41.99rem) {
-    .course-hero__visual { margin-inline: -0.5rem; }
-    .course-practice__visual { min-height: 16rem; }
-    .course-faq__item summary { gap: 0.7rem; }
-    .course-faq__answer { padding-left: 0; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .course-faq__answer { animation: none; transition: none; }
-  }
+  @media (max-width: 27rem) { .course-hero h1 { font-size: clamp(2rem, 10.5vw, 2.5rem); } .element-system { width: min(96vw, 27rem); } .element-glyph { width: 4rem; } .path-question::before, .path-question::after { display: none; } .course-inquiry__form, .program-chapter summary, .program-chapter__body { padding-right: var(--space-4); padding-left: var(--space-4); } }
+  @media (prefers-reduced-motion: reduce) { .reveal { animation: none !important; } }
 </style>

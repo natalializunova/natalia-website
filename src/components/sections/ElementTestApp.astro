@@ -1,0 +1,334 @@
+---
+import fireImage from '../../assets/images/elements/fire.avif';
+import earthImage from '../../assets/images/elements/earth.avif';
+import airImage from '../../assets/images/elements/air.avif';
+import waterImage from '../../assets/images/elements/water.avif';
+import fourElementsImage from '../../assets/images/elements/four-elements.png';
+import originalText from '../../data/element-test-original.txt?raw';
+
+type AnswerLetter = 'А' | 'Б' | 'В' | 'Г';
+type ElementKey = 'fire' | 'earth' | 'air' | 'water';
+
+const lines = originalText.trimEnd().split(/\r?\n/);
+const questionsStart = lines.indexOf('Вопросы теста');
+const resultsStart = lines.indexOf('Подсчёт результатов');
+const questions: Array<{ id: string; text: string; answers: Array<{ letter: AnswerLetter; text: string }> }> = [];
+
+for (const line of lines.slice(questionsStart + 1, resultsStart)) {
+  const questionMatch = line.match(/^(\d+)\. (.+)$/);
+  if (questionMatch) {
+    questions.push({ id: `question-${questionMatch[1]}`, text: questionMatch[2], answers: [] });
+    continue;
+  }
+  const answerMatch = line.match(/^• ([АБВГ])\. (.+)$/);
+  if (answerMatch && questions.length > 0) {
+    questions.at(-1)?.answers.push({ letter: answerMatch[1] as AnswerLetter, text: answerMatch[2] });
+  }
+}
+
+const resultLines = lines.slice(resultsStart + 1).filter(Boolean);
+const countingIntro = resultLines[0];
+const interpretations = resultLines
+  .filter((line) => /^• Больше ответов «[АБВГ]»/.test(line))
+  .map((line) => {
+    const letter = line.match(/«([АБВГ])»/)?.[1] as AnswerLetter;
+    return { letter, text: line.replace(/^• /, '') };
+  });
+
+const elements: Record<ElementKey, { name: string; image: string; alt: string }> = {
+  fire: { name: 'Огонь', image: fireImage.src, alt: 'Огненный дракон в золотом пламени' },
+  earth: { name: 'Земля', image: earthImage.src, alt: 'Кристаллы и природные формы Стихии Земли' },
+  air: { name: 'Воздух', image: airImage.src, alt: 'Светлые воздушные потоки Стихии Воздуха' },
+  water: { name: 'Вода', image: waterImage.src, alt: 'Глубокие синие волны Стихии Воды' },
+};
+
+const payload = {
+  title: lines[0],
+  intro: lines[1],
+  questions,
+  countingIntro,
+  interpretations,
+  elements,
+};
+---
+
+<div class="element-test" data-element-test>
+  <script type="application/json" data-test-payload set:html={JSON.stringify(payload)}></script>
+
+  <section class="test-screen test-intro" data-screen="intro" aria-labelledby="test-title">
+    <div class="test-intro__visual">
+      <img src={fourElementsImage.src} alt="Золотая восьмиконечная звезда, окружённая Огнём, Водой, Землёй и Воздухом" width="1320" height="1324" />
+    </div>
+    <div class="test-intro__copy">
+      <p class="eyebrow">Четыре Стихии</p>
+      <h1 id="test-title">{payload.title}</h1>
+      <p class="test-intro__lead">{payload.intro}</p>
+      <button class="button" type="button" data-action="start">Начать тест</button>
+      <a class="test-text-link" href="/#elements">Вернуться в раздел «Стихии»</a>
+    </div>
+  </section>
+
+  <section class="test-screen test-questions" data-screen="questions" aria-live="polite" hidden>
+    <header class="question-meta">
+      <p class="eyebrow" data-question-count>Вопрос 1 из 8</p>
+      <div class="progress-track" role="progressbar" aria-label="Прогресс теста" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+        <span data-progress></span>
+      </div>
+    </header>
+    <form data-question-form>
+      <fieldset class="question-fieldset">
+        <legend data-question-text></legend>
+        <div class="answer-list" data-answer-list></div>
+      </fieldset>
+      <div class="question-actions">
+        <button class="button button--ghost" type="button" data-action="back">Назад</button>
+        <button class="button" type="submit" data-action="next" disabled>Далее</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="test-screen test-results" data-screen="results" aria-labelledby="result-heading" hidden>
+    <header class="result-heading">
+      <p class="eyebrow">Твой результат</p>
+      <h1 id="result-heading" data-result-title></h1>
+    </header>
+    <div class="result-visuals" data-result-visuals></div>
+    <section class="distribution" aria-labelledby="distribution-title">
+      <h2 id="distribution-title">Распределение твоих ответов</h2>
+      <p>Проценты отражают долю выбранных ответов, а не объективное измерение количества стихий в человеке.</p>
+      <div class="distribution__list" data-distribution></div>
+    </section>
+    <section class="interpretations" data-result-interpretations aria-label="Интерпретация результата"></section>
+    <details class="calculation-details">
+      <summary>Как рассчитывается результат</summary>
+      <p>{countingIntro}</p>
+      <ul>{interpretations.map((item) => <li>{item.text}</li>)}</ul>
+    </details>
+    <div class="result-actions">
+      <button class="button button--ghost" type="button" data-action="restart">Пройти тест заново</button>
+      <a class="button button--ghost" href="/#elements">Узнать больше о Стихиях</a>
+    </div>
+    <aside class="course-invitation">
+      <div>
+        <p class="eyebrow">Продолжи знакомство со Стихиями</p>
+        <h2>Магия Стихий. Путь к себе</h2>
+        <p>Авторский курс о практической магии, внутренней опоре и взаимодействии с четырьмя Стихиями.</p>
+      </div>
+      <a class="button" href="/courses/path-to-self/" data-course-link>Магия Стихий. Путь к себе</a>
+    </aside>
+  </section>
+
+  <noscript><p class="noscript-message">Для прохождения интерактивного теста необходимо включить JavaScript.</p></noscript>
+</div>
+
+<script>
+  type AnswerLetter = 'А' | 'Б' | 'В' | 'Г';
+  type ElementKey = 'fire' | 'earth' | 'air' | 'water';
+  type TestPayload = {
+    questions: Array<{ id: string; text: string; answers: Array<{ letter: AnswerLetter; text: string }> }>;
+    interpretations: Array<{ letter: AnswerLetter; text: string }>;
+    elements: Record<ElementKey, { name: string; image: string; alt: string }>;
+  };
+  type TestState = { screen: 'intro' | 'questions' | 'results'; current: number; answers: Record<string, AnswerLetter> };
+
+  const root = document.querySelector<HTMLElement>('[data-element-test]');
+  if (root) {
+    const payloadNode = root.querySelector<HTMLScriptElement>('[data-test-payload]');
+    const payload = JSON.parse(payloadNode?.textContent ?? '{}') as TestPayload;
+    const storageKey = 'element-test-progress-v1';
+    const letterMap: Record<AnswerLetter, ElementKey> = { А: 'fire', Б: 'earth', В: 'air', Г: 'water' };
+    const elementOrder: ElementKey[] = ['fire', 'earth', 'air', 'water'];
+    let state: TestState = { screen: 'intro', current: 0, answers: {} };
+
+    const track = (event: string) => {
+      const analyticsWindow = window as Window & { dataLayer?: Array<Record<string, string>> };
+      analyticsWindow.dataLayer?.push({ event });
+    };
+    const save = () => sessionStorage.setItem(storageKey, JSON.stringify(state));
+    const restore = () => {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? 'null') as TestState | null;
+        if (saved && ['intro', 'questions', 'results'].includes(saved.screen)) {
+          state = { ...saved, current: Math.min(Math.max(saved.current, 0), payload.questions.length - 1) };
+        }
+      } catch { sessionStorage.removeItem(storageKey); }
+    };
+    const showScreen = (name: TestState['screen']) => {
+      root.querySelectorAll<HTMLElement>('[data-screen]').forEach((screen) => { screen.hidden = screen.dataset.screen !== name; });
+      state.screen = name;
+      save();
+    };
+    const calculate = () => {
+      const scores: Record<ElementKey, number> = { fire: 0, earth: 0, air: 0, water: 0 };
+      for (const question of payload.questions) {
+        const answer = state.answers[question.id];
+        if (answer) scores[letterMap[answer]] += 1;
+      }
+      const max = Math.max(...Object.values(scores));
+      return { scores, leaders: elementOrder.filter((key) => scores[key] === max) };
+    };
+    const renderQuestion = () => {
+      const question = payload.questions[state.current];
+      const selected = state.answers[question.id];
+      const count = root.querySelector<HTMLElement>('[data-question-count]');
+      const progress = root.querySelector<HTMLElement>('[data-progress]');
+      const progressTrack = root.querySelector<HTMLElement>('[role="progressbar"]');
+      const questionText = root.querySelector<HTMLElement>('[data-question-text]');
+      const list = root.querySelector<HTMLElement>('[data-answer-list]');
+      const next = root.querySelector<HTMLButtonElement>('[data-action="next"]');
+      if (!count || !progress || !progressTrack || !questionText || !list || !next) return;
+      count.textContent = `Вопрос ${state.current + 1} из ${payload.questions.length}`;
+      progress.style.width = `${((state.current + 1) / payload.questions.length) * 100}%`;
+      progressTrack.setAttribute('aria-valuenow', String(state.current + 1));
+      questionText.textContent = question.text;
+      questionText.tabIndex = -1;
+      list.replaceChildren(...question.answers.map((answer) => {
+        const label = document.createElement('label');
+        label.className = 'answer-card';
+        const input = document.createElement('input');
+        input.type = 'radio'; input.name = question.id; input.value = answer.letter; input.checked = selected === answer.letter;
+        input.setAttribute('aria-label', `${answer.letter}. ${answer.text}`);
+        const letter = document.createElement('span'); letter.className = 'answer-card__letter'; letter.textContent = answer.letter;
+        const text = document.createElement('span'); text.className = 'answer-card__text'; text.textContent = answer.text;
+        const mark = document.createElement('span'); mark.className = 'answer-card__mark'; mark.setAttribute('aria-hidden', 'true'); mark.textContent = '✓';
+        input.addEventListener('change', () => { state.answers[question.id] = answer.letter; next.disabled = false; save(); });
+        label.append(input, letter, text, mark);
+        return label;
+      }));
+      next.disabled = !selected;
+      next.textContent = state.current === payload.questions.length - 1 ? 'Узнать результат' : 'Далее';
+      requestAnimationFrame(() => questionText.focus?.());
+    };
+    const renderResults = () => {
+      const { scores, leaders } = calculate();
+      const title = root.querySelector<HTMLElement>('[data-result-title]');
+      const visuals = root.querySelector<HTMLElement>('[data-result-visuals]');
+      const distribution = root.querySelector<HTMLElement>('[data-distribution]');
+      const interpretationRoot = root.querySelector<HTMLElement>('[data-result-interpretations]');
+      if (!title || !visuals || !distribution || !interpretationRoot) return;
+      title.textContent = leaders.length === 4
+        ? 'Все четыре Стихии набрали одинаковое количество баллов'
+        : leaders.length === 1 ? `Стихия ${payload.elements[leaders[0]].name}` : leaders.map((key) => payload.elements[key].name).join(' и ');
+      visuals.replaceChildren(...leaders.map((key) => {
+        const figure = document.createElement('figure'); figure.className = 'result-visual';
+        const image = document.createElement('img'); image.src = payload.elements[key].image; image.alt = payload.elements[key].alt; image.width = 640; image.height = 800;
+        const caption = document.createElement('figcaption'); caption.textContent = payload.elements[key].name;
+        figure.append(image, caption); return figure;
+      }));
+      const formatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
+      distribution.replaceChildren(...elementOrder.map((key) => {
+        const percent = (scores[key] / payload.questions.length) * 100;
+        const row = document.createElement('div'); row.className = `distribution-row distribution-row--${key}`;
+        row.innerHTML = `<div class="distribution-row__label"><span>${payload.elements[key].name}</span><span>${scores[key]} · ${formatter.format(percent)}%</span></div><div class="distribution-row__track"><span style="width:${percent}%"></span></div>`;
+        return row;
+      }));
+      const leaderLetters = new Set(leaders.map((leader) => Object.entries(letterMap).find(([, key]) => key === leader)?.[0]));
+      interpretationRoot.replaceChildren(...payload.interpretations.filter((item) => leaderLetters.has(item.letter)).map((item) => {
+        const article = document.createElement('article'); article.className = 'interpretation';
+        const heading = document.createElement('h2'); heading.textContent = payload.elements[letterMap[item.letter]].name;
+        const paragraph = document.createElement('p'); paragraph.textContent = item.text;
+        article.append(heading, paragraph); return article;
+      }));
+      showScreen('results');
+    };
+
+    root.querySelector('[data-action="start"]')?.addEventListener('click', () => { state = { screen: 'questions', current: 0, answers: {} }; showScreen('questions'); renderQuestion(); track('element_test_start'); });
+    root.querySelector<HTMLFormElement>('[data-question-form]')?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const question = payload.questions[state.current];
+      if (!state.answers[question.id]) return;
+      if (state.current === payload.questions.length - 1) { renderResults(); track('element_test_complete'); }
+      else { state.current += 1; save(); renderQuestion(); root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+    root.querySelector('[data-action="back"]')?.addEventListener('click', () => {
+      if (state.current === 0) showScreen('intro');
+      else { state.current -= 1; save(); renderQuestion(); }
+    });
+    root.querySelector('[data-action="restart"]')?.addEventListener('click', () => { sessionStorage.removeItem(storageKey); state = { screen: 'questions', current: 0, answers: {} }; showScreen('questions'); renderQuestion(); track('element_test_restart'); root.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    root.querySelector('[data-course-link]')?.addEventListener('click', () => track('element_test_course_click'));
+
+    restore();
+    if (state.screen === 'questions') { showScreen('questions'); renderQuestion(); }
+    else if (state.screen === 'results' && Object.keys(state.answers).length === payload.questions.length) renderResults();
+    else showScreen('intro');
+    track('element_test_view');
+  }
+</script>
+
+<style>
+  .element-test { position: relative; width: min(100%, var(--container-wide)); margin-inline: auto; }
+  .test-screen[hidden] { display: none; }
+  .test-screen { animation: test-reveal 260ms ease both; }
+  .test-intro { display: grid; align-items: center; gap: var(--layout-column-gap); }
+  .test-intro__visual { position: relative; width: min(100%, 34rem); margin-inline: auto; order: -1; }
+  .test-intro__visual::after { position: absolute; inset: 0; background: radial-gradient(circle, transparent 48%, rgb(9 9 10 / 24%) 72%, var(--color-bg) 100%); content: ''; pointer-events: none; }
+  .test-intro__visual img { display: block; width: 100%; height: auto; }
+  .test-intro__copy { width: min(100%, var(--column-copy-max)); }
+  .test-intro h1, .result-heading h1 { max-width: 15ch; color: var(--color-gold-highlight); font-size: var(--text-h1); }
+  .test-intro__lead { max-width: var(--measure-lead); margin: var(--space-5) 0; color: var(--color-text); font-size: var(--text-lg); line-height: var(--leading-body); }
+  .test-intro .button { margin-top: var(--space-2); }
+  .test-text-link { display: block; width: fit-content; margin-top: var(--space-5); color: var(--color-muted); text-underline-offset: 0.25em; }
+  .test-questions { width: min(100%, var(--container-narrow)); margin-inline: auto; }
+  .question-meta { margin-bottom: var(--space-6); }
+  .progress-track { height: 0.25rem; margin-top: var(--space-3); overflow: hidden; background: var(--color-border); }
+  .progress-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--color-gold-deep), var(--color-gold-radiant)); box-shadow: 0 0 1rem rgb(255 215 0 / 42%); transition: width var(--transition-slow); }
+  .question-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .question-fieldset legend { max-width: var(--measure-wide); margin-bottom: var(--space-6); color: var(--color-heading-editorial); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 600; line-height: var(--leading-heading); }
+  .answer-list { display: grid; gap: var(--space-3); }
+  .answer-card { position: relative; display: grid; min-height: var(--size-touch-target); grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); padding: var(--space-4); border: var(--border-default); border-radius: var(--radius-md); background: linear-gradient(115deg, rgb(29 27 28 / 92%), rgb(23 21 22 / 82%)); cursor: pointer; transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast); }
+  .answer-card:hover { border-color: var(--color-gold-muted); transform: translateY(-1px); }
+  .answer-card:has(input:focus-visible) { border-color: var(--color-gold-bright); box-shadow: var(--shadow-focus); }
+  .answer-card:has(input:checked) { border-color: var(--color-gold-radiant); box-shadow: 0 0 1.5rem rgb(255 215 0 / 12%), inset 0 0 1.25rem rgb(255 215 0 / 4%); }
+  .answer-card input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .answer-card__letter { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid var(--color-gold-muted); border-radius: 50%; color: var(--color-gold-highlight); font-family: var(--font-display); font-weight: 700; }
+  .answer-card__text { color: var(--color-text); font-size: var(--text-base); line-height: 1.55; }
+  .answer-card__mark { color: var(--color-gold-radiant); font-size: var(--text-lg); opacity: 0; transform: scale(0.7); transition: opacity var(--transition-fast), transform var(--transition-fast); }
+  .answer-card:has(input:checked) .answer-card__mark { opacity: 1; transform: scale(1); }
+  .question-actions, .result-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-6); }
+  .button:disabled { border-color: var(--color-border); background: var(--color-surface-soft); color: var(--color-muted); cursor: not-allowed; opacity: 0.58; transform: none; }
+  .result-heading { text-align: center; }
+  .result-heading h1 { margin-inline: auto; }
+  .result-visuals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-4); width: min(100%, 64rem); margin: var(--space-7) auto; }
+  .result-visual { position: relative; min-height: 18rem; margin: 0; overflow: hidden; border: var(--border-emphasis); border-radius: var(--radius-arch); background: var(--color-surface-deep); box-shadow: var(--shadow-frame); }
+  .result-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.78); }
+  .result-visual::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgb(5 5 6 / 82%)); content: ''; }
+  .result-visual figcaption { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; padding: var(--space-5); color: var(--color-gold-highlight); font-family: var(--font-display); font-size: var(--text-h3); text-align: center; }
+  .distribution, .interpretations, .calculation-details, .course-invitation { width: min(100%, var(--container-reading)); margin-inline: auto; }
+  .distribution { padding: var(--space-6); border-block: var(--border-subtle); }
+  .distribution h2, .interpretation h2, .course-invitation h2 { color: var(--color-gold-bright); font-size: var(--text-h3); }
+  .distribution > p { margin-top: var(--space-3); color: var(--color-muted); font-size: var(--text-sm); }
+  .distribution__list { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+  .distribution-row__label { display: flex; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-2); font-size: var(--text-sm); }
+  .distribution-row__track { height: 0.5rem; overflow: hidden; border-radius: 999px; background: var(--color-border); }
+  .distribution-row__track span { display: block; height: 100%; border-radius: inherit; transition: width var(--transition-slow); }
+  .distribution-row--fire .distribution-row__track span { background: #d8783b; }
+  .distribution-row--earth .distribution-row__track span { background: #6f9c62; }
+  .distribution-row--air .distribution-row__track span { background: #c9d8e5; }
+  .distribution-row--water .distribution-row__track span { background: #3d91ad; }
+  .interpretations { display: grid; gap: var(--space-5); margin-top: var(--space-7); }
+  .interpretation { padding-left: var(--space-5); border-left: 1px solid var(--color-gold-radiant); }
+  .interpretation p { margin-top: var(--space-3); color: var(--color-text); font-family: var(--font-reading); font-size: var(--text-base); line-height: var(--leading-body); }
+  .calculation-details { margin-top: var(--space-7); border-block: var(--border-default); }
+  .calculation-details summary { padding-block: var(--space-5); color: var(--color-gold-bright); cursor: pointer; font-family: var(--font-display); font-size: var(--text-lg); }
+  .calculation-details > p { color: var(--color-muted); }
+  .calculation-details ul { display: grid; gap: var(--space-3); padding: 0 0 var(--space-5) var(--space-5); color: var(--color-muted); line-height: var(--leading-body); }
+  .result-actions { width: min(100%, var(--container-reading)); margin-inline: auto; margin-top: var(--space-6); }
+  .course-invitation { display: grid; align-items: center; gap: var(--space-5); margin-top: var(--space-8); padding: var(--space-6); border: var(--border-emphasis); background: radial-gradient(circle at 82% 50%, rgb(255 215 0 / 8%), transparent 18rem), var(--color-surface-deep); }
+  .course-invitation p:not(.eyebrow) { margin-top: var(--space-3); color: var(--color-muted); }
+  .course-invitation .button { justify-self: start; }
+  .noscript-message { padding: var(--space-5); border: var(--border-default); }
+  @keyframes test-reveal { from { opacity: 0; transform: translateY(var(--space-2)); } to { opacity: 1; transform: none; } }
+  @media (min-width: 64rem) {
+    .test-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .test-intro__visual { grid-column: 2; order: 0; }
+    .test-intro__copy { grid-row: 1; grid-column: 1; }
+    .course-invitation { grid-template-columns: minmax(0, 1fr) auto; }
+  }
+  @media (max-width: 35rem) {
+    .answer-card { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); }
+    .answer-card__mark { position: absolute; top: var(--space-3); right: var(--space-3); }
+    .question-actions .button, .result-actions .button { flex: 1 1 100%; }
+    .distribution, .course-invitation { padding-inline: var(--space-4); }
+  }
+  @media (prefers-reduced-motion: reduce) { .test-screen { animation: none !important; } }
+</style>

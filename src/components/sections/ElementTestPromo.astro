@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import fourElementsImage from '../../assets/images/elements/four-elements.png';
+import Button from '../ui/Button.astro';
+---
+
+<aside id="element-test-promo" class="element-test-promo" aria-labelledby="element-test-promo-title">
+  <div class="element-test-promo__visual" aria-hidden="true">
+    <Image
+      src={fourElementsImage}
+      alt=""
+      widths={[480, 720, 960]}
+      sizes="(min-width: 64rem) 42vw, 100vw"
+      loading="lazy"
+    />
+  </div>
+  <div class="element-test-promo__copy">
+    <p class="eyebrow">Бесплатный тест</p>
+    <h2 id="element-test-promo-title">Какая Стихия в тебе преобладает?</h2>
+    <p class="element-test-promo__lead">Этот короткий тест из 8 вопросов поможет определить, какая из четырёх стихий преобладает в вашем характере прямо сейчас.</p>
+    <ul class="element-test-promo__facts" aria-label="Информация о тесте">
+      <li>8 вопросов</li>
+      <li>Примерно 2–3 минуты</li>
+      <li>Мгновенный результат</li>
+      <li>Бесплатно</li>
+    </ul>
+    <div class="button-row"><Button href="/elements/test/">Пройти тест</Button></div>
+  </div>
+</aside>
+
+<style>
+  .element-test-promo { position: relative; display: grid; margin-top: clamp(var(--space-3), 2vw, var(--space-5)); padding-block: var(--space-7); border-block: var(--border-subtle); overflow: hidden; background: radial-gradient(circle at 72% 44%, rgb(255 215 0 / 10%), transparent 24rem); }
+  .element-test-promo::before { position: absolute; inset: var(--space-3); border: 1px solid rgb(245 197 66 / 10%); content: ''; pointer-events: none; }
+  .element-test-promo__visual { position: relative; z-index: 1; width: min(100%, var(--feature-media-max)); margin-inline: auto; }
+  .element-test-promo__visual::after { position: absolute; inset: 0; background: radial-gradient(circle, transparent 48%, rgb(17 16 18 / 26%) 72%, var(--color-surface) 100%); content: ''; pointer-events: none; }
+  .element-test-promo__visual :global(img) { display: block; width: 100%; height: auto; filter: saturate(0.92) contrast(1.05); }
+  .element-test-promo__copy { position: relative; z-index: 2; align-self: center; padding: var(--space-5); }
+  .element-test-promo h2 { max-width: 16ch; color: var(--color-gold-highlight); font-size: var(--text-h2); }
+  .element-test-promo__lead { max-width: var(--measure-lead); margin-top: var(--space-4); color: var(--color-text); font-size: var(--text-lg); line-height: var(--leading-body); }
+  .element-test-promo__facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-5) 0 0; padding: 0; color: var(--color-muted); font-size: var(--text-sm); list-style: none; }
+  .element-test-promo__facts li { display: flex; align-items: center; gap: var(--space-2); }
+  .element-test-promo__facts li::before { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--color-gold-radiant); box-shadow: 0 0 0.75rem rgb(255 215 0 / 58%); content: ''; }
+  .element-test-promo :global(.button) { border-color: var(--color-gold-radiant); background: linear-gradient(135deg, var(--color-gold-highlight), var(--color-gold-radiant) 48%, var(--color-gold-editorial)); box-shadow: 0 0 2rem rgb(255 215 0 / 13%); }
+  @media (min-width: 64rem) {
+    .element-test-promo { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 34rem; align-items: center; gap: var(--layout-column-gap); padding-inline: var(--space-7); }
+    .element-test-promo__visual { grid-column: 2; }
+    .element-test-promo__copy { grid-row: 1; grid-column: 1; padding: var(--space-6) 0; }
+  }
+  @media (max-width: 63.99rem) { .element-test-promo { padding-top: var(--space-5); } }
+</style>

@@ -110,6 +110,13 @@
   --border-default: 1px solid var(--color-border);
   --border-emphasis: 1px solid rgb(185 154 95 / 42%);
   --frame-inset: var(--space-3);
+  --media-frame-border: 1px solid rgb(255 215 0 / 62%);
+  --media-frame-inner-border: 1px solid rgb(255 240 163 / 30%);
+  --media-frame-radius-standard: var(--radius-lg);
+  --media-frame-radius-arch: var(--radius-arch);
+  --media-frame-inset: var(--space-2);
+  --media-frame-shadow: var(--shadow-frame), 0 0 1.5rem rgb(255 215 0 / 10%);
+  --media-frame-blend: radial-gradient(circle, transparent 50%, rgb(5 5 6 / 28%) 76%, rgb(5 5 6 / 72%) 100%);
   --radius-sm: 0.25rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;

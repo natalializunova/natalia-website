@@ -7,6 +7,7 @@ import PageContainer from '../components/layout/PageContainer.astro';
 import Section from '../components/layout/Section.astro';
 import Button from '../components/ui/Button.astro';
 import ContentCard from '../components/ui/ContentCard.astro';
+import DecorativeFrame from '../components/ui/DecorativeFrame.astro';
 import ElementsGrid from '../components/sections/ElementsGrid.astro';
 import LivingHeroScene from '../components/sections/LivingHeroScene.astro';
 import SectionHeading from '../components/sections/SectionHeading.astro';
@@ -37,9 +38,9 @@ import { site } from '../data/site';
         <p class="eyebrow">О курсе</p>
       </div>
       <div class="philosophy-shell">
-        <div class="philosophy-shell__visual">
+        <DecorativeFrame variant="standard" class="philosophy-shell__visual">
           <Image src={mirrorImage} alt="Женщина всматривается в древнее чёрное зеркало" widths={[520, 760, 1040]} sizes="(min-width: 48rem) 44vw, 100vw" loading="lazy" />
-        </div>
+        </DecorativeFrame>
         <div class="stack philosophy-shell__copy">
           <p class="lead">Путь через четыре Стихии — это базовый метод. Он подсказывает, какой вектор выбрать, но пройти по нему необходимо самостоятельно.</p>
           <p class="muted">Используя мой Авторский курс, практики и символы, вы прикоснетесь к тайным знаниям, утерянным в эпохах веков.</p>
@@ -92,9 +93,9 @@ import { site } from '../data/site';
   .philosophy-section { background: transparent; }
   .philosophy-shell__heading { margin-bottom: var(--space-4); }
   .philosophy-shell { position: relative; display: grid; gap: var(--layout-column-gap); align-items: stretch; }
-  .philosophy-shell__visual { position: relative; min-height: clamp(22rem, min(40vw, 58svh), 34rem); overflow: hidden; border-radius: var(--radius-arch); background: var(--color-black); box-shadow: var(--shadow-frame); }
+  .philosophy-shell__visual { position: relative; min-height: clamp(22rem, min(40vw, 58svh), 34rem); overflow: hidden; background: var(--color-black); }
   .philosophy-shell__visual :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: saturate(0.76) brightness(0.72); }
-  .philosophy-shell__visual::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(5 5 6 / 14%), transparent 42%, rgb(5 5 6 / 14%)); content: ''; pointer-events: none; }
+  .philosophy-shell__visual::before { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(5 5 6 / 14%), transparent 42%, rgb(5 5 6 / 14%)); content: ''; pointer-events: none; }
   .philosophy-shell__copy { width: min(100%, var(--column-copy-max)); align-content: start; justify-self: start; }
   .philosophy-shell__copy .button-row { margin-top: var(--space-3); }
   .philosophy-shell__quote { position: relative; align-self: end; max-width: 27rem; margin: auto 0 0; padding: var(--space-7) 0 0 var(--space-8); border: 0; color: var(--color-sand); font-family: var(--font-display); font-size: var(--text-quote); font-style: italic; line-height: 1.45; }

@@ -391,8 +391,10 @@ p.muted {
   position: relative;
   min-height: 22rem;
   overflow: hidden;
-  border: var(--border-default);
+  border: var(--media-frame-border);
+  border-radius: var(--media-frame-radius-standard);
   background: var(--color-surface);
+  box-shadow: var(--media-frame-shadow);
 }
 .decorative-frame img,
 .placeholder-frame img {
@@ -404,13 +406,33 @@ p.muted {
 .decorative-frame::after,
 .placeholder-frame::after {
   position: absolute;
-  inset: var(--frame-inset);
-  border: var(--border-subtle);
+  inset: var(--media-frame-inset);
+  border: var(--media-frame-inner-border);
+  border-radius: calc(var(--media-frame-radius-standard) - var(--media-frame-inset));
   content: "";
   pointer-events: none;
 }
+.decorative-frame--standard {
+  border-radius: var(--media-frame-radius-standard);
+}
 .decorative-frame--arch {
-  border-radius: var(--radius-arch);
+  border-radius: var(--media-frame-radius-arch);
+}
+.decorative-frame--arch::after {
+  border-radius: inherit;
+}
+.decorative-frame--blend {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.decorative-frame--blend::after {
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--media-frame-blend);
 }
 
 .ornament {

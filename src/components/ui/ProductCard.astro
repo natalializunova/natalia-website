@@ -27,8 +27,8 @@ const { href, title, summary, image, imageAlt, category } = Astro.props;
 
 <style>
   .product-card { display: grid; grid-template-rows: auto 1fr; }
-  .product-card__visual { position: relative; margin: var(--space-3) var(--space-3) 0; overflow: hidden; border-radius: var(--radius-arch); }
-  .product-card__visual::after { position: absolute; inset: 0; border: var(--border-subtle); border-radius: inherit; box-shadow: inset 0 -3rem 4rem rgb(5 5 6 / 20%); content: ''; pointer-events: none; }
+  .product-card__visual { position: relative; margin: var(--space-3) var(--space-3) 0; overflow: hidden; border: var(--media-frame-border); border-radius: var(--media-frame-radius-standard); box-shadow: 0 0 1rem rgb(255 215 0 / 7%); }
+  .product-card__visual::after { position: absolute; inset: var(--media-frame-inset); border: var(--media-frame-inner-border); border-radius: calc(var(--media-frame-radius-standard) - var(--media-frame-inset)); box-shadow: inset 0 -3rem 4rem rgb(5 5 6 / 20%); content: ''; pointer-events: none; }
   .product-card .card__body { align-content: start; }
   .product-card .text-link { margin-top: auto; padding-top: var(--space-1); }
 </style>

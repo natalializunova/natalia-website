@@ -115,9 +115,10 @@ const videos = {
     min-height: clamp(10rem, 38vw, 14rem);
     padding: 0;
     overflow: hidden;
-    border: 1px solid rgb(var(--card-accent) / 18%);
-    border-radius: var(--radius-arch);
+    border: var(--media-frame-border);
+    border-radius: var(--media-frame-radius-standard);
     background: var(--color-black);
+    box-shadow: 0 0 1rem rgb(255 215 0 / 7%);
     color: var(--color-ivory);
     opacity: 1;
     text-align: left;
@@ -129,16 +130,14 @@ const videos = {
 
   .element-card::after {
     position: absolute;
-    inset: 0;
+    inset: var(--media-frame-inset);
     z-index: 4;
-    border: 1px solid transparent;
-    box-shadow: inset 0 0 0 1px transparent;
+    border: var(--media-frame-inner-border);
+    border-radius: calc(var(--media-frame-radius-standard) - var(--media-frame-inset));
+    box-shadow: inset 0 -4rem 5rem rgb(var(--card-accent) / 10%);
     content: '';
     pointer-events: none;
-    transition: border-color 280ms ease, box-shadow 280ms ease;
   }
-
-  .element-card::after { border-color: rgb(var(--card-accent) / 38%); border-bottom-color: rgb(var(--card-accent) / 16%); box-shadow: inset 0 0 0 1px rgb(var(--card-accent) / 8%), inset 0 -4rem 5rem rgb(var(--card-accent) / 10%); }
 
   .element-card :global(img), .element-card__video {
     position: absolute;
@@ -177,5 +176,5 @@ const videos = {
   @media (min-width: 36rem) { .element-card { min-height: 0; aspect-ratio: 3 / 2; } }
   @media (min-width: 64rem) { .element-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 35rem) { .element-card { min-height: 10rem; } .element-card__name { right: 0.75rem; bottom: 0.75rem; left: 0.75rem; } }
-  @media (prefers-reduced-motion: reduce) { .element-card__video { display: none; } .element-card__atmosphere { animation: none !important; } .element-card::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .element-card__video { display: none; } .element-card__atmosphere { animation: none !important; } }
 </style>

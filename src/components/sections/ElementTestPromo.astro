@@ -2,10 +2,11 @@
 import { Image } from 'astro:assets';
 import fourElementsImage from '../../assets/images/elements/four-elements.png';
 import Button from '../ui/Button.astro';
+import DecorativeFrame from '../ui/DecorativeFrame.astro';
 ---
 
 <aside id="element-test-promo" class="element-test-promo" aria-labelledby="element-test-promo-title">
-  <div class="element-test-promo__visual" aria-hidden="true">
+  <DecorativeFrame variant="blend" class="element-test-promo__visual" aria-hidden="true">
     <Image
       src={fourElementsImage}
       alt=""
@@ -13,7 +14,7 @@ import Button from '../ui/Button.astro';
       sizes="(min-width: 64rem) 42vw, 100vw"
       loading="lazy"
     />
-  </div>
+  </DecorativeFrame>
   <div class="element-test-promo__copy">
     <p class="eyebrow">Бесплатный тест</p>
     <h2 id="element-test-promo-title">Какая Стихия в тебе преобладает?</h2>
@@ -32,7 +33,6 @@ import Button from '../ui/Button.astro';
   .element-test-promo { position: relative; display: grid; margin-top: clamp(var(--space-3), 2vw, var(--space-5)); padding-block: var(--space-7); border-block: var(--border-subtle); overflow: hidden; background: transparent; }
   .element-test-promo::before { position: absolute; inset: var(--space-3); border: 1px solid rgb(245 197 66 / 10%); content: ''; pointer-events: none; }
   .element-test-promo__visual { position: relative; z-index: 1; width: min(100%, var(--feature-media-max)); margin-inline: auto; }
-  .element-test-promo__visual::after { position: absolute; inset: 0; background: radial-gradient(circle, transparent 48%, rgb(17 16 18 / 26%) 72%, var(--color-surface) 100%); content: ''; pointer-events: none; }
   .element-test-promo__visual :global(img) { display: block; width: 100%; height: auto; filter: saturate(0.92) contrast(1.05); }
   .element-test-promo__copy { position: relative; z-index: 2; align-self: center; padding: var(--space-5); }
   .element-test-promo h2 { max-width: 16ch; color: var(--color-gold-radiant); font-size: var(--text-h2); }

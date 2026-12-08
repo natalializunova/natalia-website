@@ -58,7 +58,9 @@ const glyphs = [
       </div>
       <figure class="altar-art reveal" aria-labelledby="altar-caption">
         <span class="altar-art__glow" aria-hidden="true"></span>
-        <Image src={altarImage} alt="Золотой портал в лес, перед которым расположен деревянный Алтарь со свечами, кристаллами, чашей воды, травами, солью, перьями и благовониями" widths={[480, 720, 960, 1084]} sizes="(min-width: 64rem) 46vw, 100vw" format="webp" quality={88} loading="lazy" />
+        <DecorativeFrame variant="standard" class="altar-art__media">
+          <Image src={altarImage} alt="Золотой портал в лес, перед которым расположен деревянный Алтарь со свечами, кристаллами, чашей воды, травами, солью, перьями и благовониями" widths={[480, 720, 960, 1084]} sizes="(min-width: 64rem) 46vw, 100vw" format="webp" quality={88} loading="lazy" />
+        </DecorativeFrame>
         <figcaption id="altar-caption">Алтарь как место внимания, намерения и связи со Стихиями</figcaption>
       </figure>
     </div>
@@ -188,7 +190,8 @@ const glyphs = [
   .reading-copy { display: grid; gap: var(--space-5); margin-top: var(--space-2); }
   .altar-art { position: relative; width: min(100%, 34rem); margin: 0; justify-self: center; }
   .altar-art__glow { position: absolute; inset: 10% 4% 6%; border-radius: 44%; background: radial-gradient(circle, rgb(255 215 0 / 20%), transparent 66%); filter: blur(2rem); }
-  .altar-art :global(img) { position: relative; z-index: 1; width: 100%; height: auto; filter: saturate(1.03) contrast(1.03); }
+  .altar-art__media { min-height: 0; }
+  .altar-art__media :global(img) { position: relative; z-index: 1; width: 100%; height: auto; filter: saturate(1.03) contrast(1.03); }
   .altar-art figcaption { position: relative; z-index: 2; max-width: 34ch; margin: var(--space-3) auto 0; color: var(--color-muted); font-family: var(--font-display); font-size: var(--text-sm); font-style: italic; text-align: center; }
   .path-question { position: relative; padding-block: var(--section-space-compact); background: transparent; text-align: center; }
   .path-question::before, .path-question::after { position: absolute; top: 50%; width: 23%; height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold-antique)); content: ''; opacity: .56; }

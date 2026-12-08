@@ -5,6 +5,7 @@ import airImage from '../../assets/images/elements/air.avif';
 import waterImage from '../../assets/images/elements/water.avif';
 import fourElementsImage from '../../assets/images/elements/four-elements.png';
 import originalText from '../../data/element-test-original.txt?raw';
+import DecorativeFrame from '../ui/DecorativeFrame.astro';
 
 type AnswerLetter = 'А' | 'Б' | 'В' | 'Г';
 type ElementKey = 'fire' | 'earth' | 'air' | 'water';
@@ -56,9 +57,9 @@ const payload = {
   <script type="application/json" data-test-payload set:html={JSON.stringify(payload)}></script>
 
   <section class="test-screen test-intro" data-screen="intro" aria-labelledby="test-title">
-    <div class="test-intro__visual">
+    <DecorativeFrame variant="standard" class="test-intro__visual">
       <img src={fourElementsImage.src} alt="Золотая восьмиконечная звезда, окружённая Огнём, Водой, Землёй и Воздухом" width="1320" height="1324" />
-    </div>
+    </DecorativeFrame>
     <div class="test-intro__copy">
       <p class="eyebrow">Четыре Стихии</p>
       <h1 id="test-title">{payload.title}</h1>
@@ -260,8 +261,8 @@ const payload = {
   .test-screen[hidden] { display: none; }
   .test-screen { animation: test-reveal 260ms ease both; }
   .test-intro { display: grid; align-items: center; gap: var(--layout-column-gap); }
-  .test-intro__visual { position: relative; width: min(100%, 34rem); margin-inline: auto; order: -1; }
-  .test-intro__visual::after { position: absolute; inset: 0; background: radial-gradient(circle, transparent 48%, rgb(9 9 10 / 24%) 72%, var(--color-bg) 100%); content: ''; pointer-events: none; }
+  .test-intro__visual { position: relative; width: min(100%, 34rem); min-height: 0; margin-inline: auto; order: -1; }
+  .test-intro__visual::before { position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle, transparent 48%, rgb(9 9 10 / 18%) 76%, rgb(5 5 6 / 48%) 100%); content: ''; pointer-events: none; }
   .test-intro__visual img { display: block; width: 100%; height: auto; }
   .test-intro__copy { width: min(100%, var(--column-copy-max)); }
   .test-intro h1, .result-heading h1 { max-width: 15ch; color: var(--color-gold-radiant); font-size: var(--text-h1); }
@@ -289,10 +290,11 @@ const payload = {
   .result-heading { text-align: center; }
   .result-heading h1 { margin-inline: auto; }
   .result-visuals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-4); width: min(100%, 64rem); margin: var(--space-7) auto; }
-  .result-visual { position: relative; min-height: 18rem; margin: 0; overflow: hidden; border: var(--border-emphasis); border-radius: var(--radius-arch); background: var(--color-surface-deep); box-shadow: var(--shadow-frame); }
+  .result-visual { position: relative; min-height: 18rem; margin: 0; overflow: hidden; border: var(--media-frame-border); border-radius: var(--media-frame-radius-standard); background: var(--color-surface-deep); box-shadow: var(--media-frame-shadow); }
   .result-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.78); }
-  .result-visual::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgb(5 5 6 / 82%)); content: ''; }
-  .result-visual figcaption { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; padding: var(--space-5); color: var(--color-gold-highlight); font-family: var(--font-display); font-size: var(--text-h3); text-align: center; }
+  .result-visual::before { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 58%, rgb(5 5 6 / 82%)); content: ''; }
+  .result-visual::after { position: absolute; inset: var(--media-frame-inset); z-index: 3; border: var(--media-frame-inner-border); border-radius: calc(var(--media-frame-radius-standard) - var(--media-frame-inset)); content: ''; pointer-events: none; }
+  .result-visual figcaption { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; padding: var(--space-5); color: var(--color-gold-highlight); font-family: var(--font-display); font-size: var(--text-h3); text-align: center; }
   .distribution, .interpretations, .calculation-details, .course-invitation { width: min(100%, var(--container-reading)); margin-inline: auto; }
   .distribution { padding: var(--space-6); border-block: var(--border-subtle); }
   .distribution h2, .interpretation h2, .course-invitation h2 { color: var(--color-gold-bright); font-size: var(--text-h3); }

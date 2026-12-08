@@ -6,7 +6,7 @@ import DecorativeFrame from '../ui/DecorativeFrame.astro';
 ---
 
 <aside id="element-test-promo" class="element-test-promo" aria-labelledby="element-test-promo-title">
-  <DecorativeFrame variant="blend" class="element-test-promo__visual" aria-hidden="true">
+  <DecorativeFrame variant="standard" class="element-test-promo__visual" aria-hidden="true">
     <Image
       src={fourElementsImage}
       alt=""
@@ -32,7 +32,7 @@ import DecorativeFrame from '../ui/DecorativeFrame.astro';
 <style>
   .element-test-promo { position: relative; display: grid; margin-top: clamp(var(--space-3), 2vw, var(--space-5)); padding-block: var(--space-7); border-block: var(--border-subtle); overflow: hidden; background: transparent; }
   .element-test-promo::before { position: absolute; inset: var(--space-3); border: 1px solid rgb(245 197 66 / 10%); content: ''; pointer-events: none; }
-  .element-test-promo__visual { position: relative; z-index: 1; width: min(100%, var(--feature-media-max)); margin-inline: auto; }
+  .element-test-promo__visual { position: relative; z-index: 1; width: min(100%, var(--feature-media-max)); min-height: 0; margin-inline: auto; }
   .element-test-promo__visual :global(img) { display: block; width: 100%; height: auto; filter: saturate(0.92) contrast(1.05); }
   .element-test-promo__copy { position: relative; z-index: 2; align-self: center; padding: var(--space-5); }
   .element-test-promo h2 { max-width: 16ch; color: var(--color-gold-radiant); font-size: var(--text-h2); }

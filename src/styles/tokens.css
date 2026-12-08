@@ -30,6 +30,16 @@
   --color-border: #54232f;
   --color-black: #050506;
 
+  /* Global site background: change these tokens when replacing the background. */
+  --site-background-color: var(--color-black);
+  --site-background-image: url("/images/site-background-desert-v1.png");
+  --site-background-overlay: none;
+  --site-background-position: center 32%;
+  --site-background-size: cover;
+  --site-background-repeat: no-repeat;
+  --site-background-attachment: fixed;
+  --site-background-attachment-mobile: scroll;
+
   /* Typography */
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: Manrope, "Segoe UI", Arial, sans-serif;

@@ -17,21 +17,12 @@ body {
   margin: 0;
   min-width: 0;
   overflow-x: clip;
-  background-color: var(--color-black);
-  background-image:
-    linear-gradient(
-      180deg,
-      rgb(7 8 12 / 62%),
-      rgb(10 8 8 / 68%) 42%,
-      rgb(9 8 9 / 78%)
-    ),
-    url("/images/site-background-desert-v1.png");
-  background-position:
-    center,
-    center 32%;
-  background-size: cover, cover;
-  background-attachment: fixed, fixed;
-  background-repeat: no-repeat, no-repeat;
+  background-color: var(--site-background-color);
+  background-image: var(--site-background-overlay), var(--site-background-image);
+  background-position: center, var(--site-background-position);
+  background-size: cover, var(--site-background-size);
+  background-attachment: var(--site-background-attachment), var(--site-background-attachment);
+  background-repeat: no-repeat, var(--site-background-repeat);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -558,7 +549,7 @@ details.faq p {
 
 @media (max-width: 47.99rem) {
   body {
-    background-attachment: scroll, scroll;
+    background-attachment: var(--site-background-attachment-mobile), var(--site-background-attachment-mobile);
   }
 }
 @media (prefers-reduced-motion: reduce) {

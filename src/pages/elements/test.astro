@@ -18,7 +18,7 @@ import fourElementsImage from '../../assets/images/elements/four-elements.png';
 </BaseLayout>
 
 <style>
-  .element-test-page { position: relative; min-height: calc(100svh - var(--header-height)); padding-block: var(--space-6) var(--section-space); overflow: hidden; background: radial-gradient(circle at 76% 18%, rgb(255 215 0 / 7%), transparent 31rem), radial-gradient(circle at 14% 62%, rgb(84 35 47 / 18%), transparent 28rem); }
-  .element-test-page::before { position: absolute; inset: 0; background-image: linear-gradient(30deg, transparent 49.8%, rgb(255 215 0 / 2%) 50%, transparent 50.2%), linear-gradient(150deg, transparent 49.8%, rgb(255 215 0 / 2%) 50%, transparent 50.2%); background-size: 18rem 18rem; content: ''; pointer-events: none; }
+  .element-test-page { position: relative; min-height: calc(100svh - var(--header-height)); padding-block: var(--space-6) var(--section-space); overflow: hidden; background: transparent; }
+  .element-test-page::before { display: none; }
   .element-test-page :global(.page-container) { position: relative; z-index: 1; }
 </style>

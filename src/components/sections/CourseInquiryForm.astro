@@ -1,4 +1,17 @@
-<form class="course-form" id="course-form" data-course-form aria-describedby="course-form-note">
+<form
+  class="course-form"
+  id="course-form"
+  name="course-question"
+  method="POST"
+  action="/question-sent/"
+  data-netlify="true"
+  data-netlify-honeypot="bot-field"
+  aria-describedby="course-form-note"
+>
+  <input type="hidden" name="form-name" value="course-question" />
+  <p class="sr-only">
+    <label>Не заполняйте это поле: <input name="bot-field" /></label>
+  </p>
   <div class="course-form__grid">
     <label>
       <span>Имя <em aria-hidden="true">*</em></span>
@@ -37,43 +50,11 @@
   </label>
 
   <div class="course-form__footer">
-    <button class="button" type="submit">Отправить заявку</button>
+    <button class="button" type="submit">Задать вопрос</button>
     <p id="course-form-note">Поля, отмеченные звёздочкой, обязательны.</p>
   </div>
 
-  <p class="course-form__status" data-form-status aria-live="polite"></p>
 </form>
-
-<script>
-  const forms = document.querySelectorAll<HTMLFormElement>('[data-course-form]');
-
-  forms.forEach((form) => {
-    const status = form.querySelector<HTMLElement>('[data-form-status]');
-
-    form.addEventListener('invalid', (event) => {
-      const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-      field.setAttribute('aria-invalid', 'true');
-      if (status) {
-        status.dataset.state = 'error';
-        status.textContent = 'Проверьте обязательные поля и формат email.';
-      }
-    }, true);
-
-    form.addEventListener('input', (event) => {
-      const field = event.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-      if (field.validity.valid) field.removeAttribute('aria-invalid');
-    });
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      if (status) {
-        status.dataset.state = 'notice';
-        status.textContent = 'Это локальный прототип. Отправка заявок будет подключена после утверждения обработчика формы и адреса получателя.';
-      }
-    });
-  });
-</script>
 
 <style>
   .course-form { display: grid; gap: var(--space-5); }
@@ -94,10 +75,6 @@
   .course-form__consent a { color: var(--color-gold); text-underline-offset: 0.2em; }
   .course-form__footer { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
   .course-form__footer p { color: var(--color-muted); font-size: var(--text-xs); }
-  .course-form__status { min-height: 1.5rem; color: var(--color-muted); font-size: var(--text-sm); line-height: 1.6; }
-  .course-form__status[data-state='error'] { color: #d8a08c; }
-  .course-form__status[data-state='notice'] { padding: var(--space-3) var(--space-4); border-left: 2px solid var(--color-gold); background: rgb(181 154 101 / 7%); color: var(--color-sand); }
-
   @media (min-width: 42rem) {
     .course-form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

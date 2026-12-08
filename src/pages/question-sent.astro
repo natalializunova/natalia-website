@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout
+  title="Вопрос отправлен"
+  description="Подтверждение отправки вопроса Наталье Лизуновой."
+  noindex
+>
+  <PageHero
+    eyebrow="Спасибо"
+    title="Ваш вопрос отправлен"
+    description="Сообщение принято. Наталья ответит по указанным вами контактным данным."
+  />
+  <section class="section">
+    <div class="container button-row">
+      <Button href="/">Вернуться на главную</Button>
+      <Button href="/courses/" variant="ghost">О курсе</Button>
+    </div>
+  </section>
+</BaseLayout>

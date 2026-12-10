@@ -51,9 +51,11 @@
 ## 4. Типографика
 
 - `--font-display` — H1–H3, цитаты и выразительные брендовые элементы.
+- `--font-project-title` — название проекта в футере; Georgia по утверждённому бренд-образцу.
 - `--font-body` / `--font-sans` — основной текст, навигация, кнопки и служебные подписи.
 - `--font-editorial` и `--font-reading` сохранены как совместимые алиасы для старых материалов, но новые и унифицированные страницы используют `--font-display` для заголовков и `--font-body` для текста.
 - Адаптивные размеры: `--text-xs`, `--text-sm`, `--text-base`, `--text-lg`, `--text-h3`, `--text-h2`, `--text-h1`, `--text-hero`, `--text-hero-copy`, `--text-nav`, `--text-quote`.
+- `--text-project-title` — фиксированный размер 22 px для названия проекта в футере.
 - Единая мера строки: `--measure-heading` для заголовков, `--measure-lead` для вводного текста, `--measure-body` для абзацев и `--measure-wide` для расширенных текстовых панелей.
 - Межстрочные интервалы: `--leading-body`, `--leading-heading`, `--leading-display`.
 - Межбуквенные интервалы: `--tracking-display`, `--tracking-label`, `--tracking-action`.

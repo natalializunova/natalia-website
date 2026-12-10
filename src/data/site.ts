@@ -1,6 +1,6 @@
 export const site = {
-  name: 'Light Inside «Ведьма во мне»',
-  shortName: 'Light Inside «Ведьма во мне»',
+  name: 'Проект SOLAR SOUL «Путь к себе»',
+  shortName: 'SOLAR SOUL «Путь к себе»',
   author: 'Наталья Лизунова',
   sigil: {
     width: 'var(--size-sigil)',

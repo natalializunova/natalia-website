@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from 'astro';
+import LegalDocument from '../../../components/sections/LegalDocument.astro';
+import { legalDocuments, type LegalDocumentData } from '../../../data/legal';
+
+export const getStaticPaths = (() =>
+  legalDocuments.map((document) => ({ params: { slug: document.slug }, props: { document } }))) satisfies GetStaticPaths;
+
+interface Props { document: LegalDocumentData; }
+const { document } = Astro.props;
+---
+
+<LegalDocument document={document} />

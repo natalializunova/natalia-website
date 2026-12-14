@@ -14,6 +14,7 @@ export default defineConfig({
         !page.includes('/privacy/') &&
         !page.includes('/consent/') &&
         !page.includes('/offer/') &&
+        !page.includes('/legal/') &&
         !page.includes('/cart/'),
     }),
   ],

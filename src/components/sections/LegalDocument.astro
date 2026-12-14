@@ -1,0 +1,211 @@
+---
+import type { LegalDocumentData } from '../../data/legal';
+import { legalReviewDate } from '../../data/legal';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageContainer from '../layout/PageContainer.astro';
+import Section from '../layout/Section.astro';
+import PageHero from './PageHero.astro';
+import Breadcrumbs from '../ui/Breadcrumbs.astro';
+
+interface Props {
+  document: LegalDocumentData;
+  legacyPath?: boolean;
+}
+
+const { document, legacyPath = false } = Astro.props;
+const canonicalPath = `/legal/ru/${document.slug}/`;
+---
+
+<BaseLayout
+  title={`${document.title} — рабочий проект`}
+  description={document.description}
+  noindex
+>
+  <Breadcrumbs
+    items={[
+      { label: 'Главная', href: '/' },
+      { label: 'Юридическая информация', href: '/legal/' },
+      { label: document.cardTitle },
+    ]}
+  />
+
+  <PageHero
+    eyebrow="Юридическая информация · Россия · рабочий проект"
+    title={document.title}
+    description={document.description}
+  />
+
+  <Section compact>
+    <PageContainer size="narrow">
+      <div class="market-status" aria-label="Статус документов для разных рынков">
+        <div class="market-status__active">
+          <span class="eyebrow">Россия</span>
+          <strong>Текущий проект документа</strong>
+        </div>
+        <div><span class="eyebrow">Европа</span><span>В разработке</span></div>
+        <div><span class="eyebrow">США</span><span>В разработке</span></div>
+      </div>
+
+      <aside class="draft-notice" aria-labelledby="draft-notice-title">
+        <p class="eyebrow">Не опубликовано</p>
+        <h2 id="draft-notice-title">Документ находится на согласовании</h2>
+        <p>
+          Рабочая редакция от {legalReviewDate}. Она не вступила в силу. До публикации нужно
+          подтвердить единый рабочий email и отмеченные в тексте фактические процессы и сервисы.
+        </p>
+        {legacyPath && (
+          <p class="draft-notice__route">
+            После утверждения основной адрес документа: <a href={canonicalPath}>{canonicalPath}</a>
+          </p>
+        )}
+      </aside>
+    </PageContainer>
+  </Section>
+
+  <Section class="legal-section">
+    <PageContainer size="narrow">
+      <div class="legal-layout">
+        <nav class="legal-toc" aria-labelledby="legal-toc-title">
+          <p class="eyebrow" id="legal-toc-title">Содержание</p>
+          <ol>
+            {document.sections.map((section, index) => (
+              <li><a href={`#section-${index + 1}`}>{index + 1}. {section.title}</a></li>
+            ))}
+          </ol>
+        </nav>
+
+        <article class="legal-document">
+          <header class="legal-document__meta">
+            <p><strong>Статус:</strong> рабочий проект, не действует.</p>
+            <p><strong>Рынок:</strong> Россия.</p>
+            <p><strong>Дата проверки:</strong> {legalReviewDate}.</p>
+          </header>
+
+          {document.sections.map((section, index) => (
+            <section id={`section-${index + 1}`}>
+              <h2><span>{index + 1}.</span> {section.title}</h2>
+              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {section.items && <ul>{section.items.map((item) => <li>{item}</li>)}</ul>}
+            </section>
+          ))}
+        </article>
+      </div>
+    </PageContainer>
+  </Section>
+</BaseLayout>
+
+<style>
+  :global(.page-hero h1) {
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+
+  .market-status {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .market-status > div {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-soft);
+    color: var(--color-muted);
+  }
+
+  .market-status__active {
+    border-color: var(--color-gold-muted);
+    color: var(--color-text);
+  }
+
+  .draft-notice {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: var(--border-emphasis);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .draft-notice h2 { max-width: var(--measure-heading); }
+  .draft-notice p { max-width: var(--measure-wide); color: var(--color-muted); }
+  .draft-notice__route a { color: var(--color-gold-bright); overflow-wrap: anywhere; }
+  .legal-section { padding-top: 0; }
+  .legal-layout { display: grid; min-width: 0; gap: var(--space-7); }
+
+  .legal-toc {
+    min-width: 0;
+    padding: var(--space-5);
+    border: var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-soft);
+  }
+
+  .legal-toc ol {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .legal-toc a {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+    text-underline-offset: 0.2em;
+  }
+
+  .legal-toc a:hover { color: var(--color-gold-bright); }
+  .legal-document { min-width: 0; }
+
+  .legal-document__meta {
+    display: grid;
+    gap: var(--space-2);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-default);
+    color: var(--color-muted);
+  }
+
+  .legal-document__meta strong { color: var(--color-text); }
+
+  .legal-document > section {
+    padding-block: var(--space-7);
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  }
+
+  .legal-document > section + section { border-top: var(--border-subtle); }
+  .legal-document h2 { max-width: var(--measure-wide); }
+  .legal-document h2 span { color: var(--color-gold-muted); }
+
+  .legal-document section p,
+  .legal-document section li {
+    max-width: var(--measure-wide);
+    color: var(--color-muted);
+    line-height: var(--leading-body);
+  }
+
+  .legal-document section p { margin-top: var(--space-4); }
+  .legal-document section ul { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding-left: var(--space-5); }
+
+  @media (min-width: 64rem) {
+    .legal-layout {
+      grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2fr);
+      align-items: start;
+    }
+
+    .legal-toc { position: sticky; top: calc(var(--header-height) + var(--space-4)); }
+  }
+
+  @media (max-width: 41.99rem) {
+    .market-status { grid-template-columns: 1fr; }
+    .draft-notice, .legal-toc { padding: var(--space-4); }
+    .legal-document > section { padding-block: var(--space-6); }
+  }
+</style>

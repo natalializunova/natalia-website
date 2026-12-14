@@ -5,19 +5,19 @@ import Button from '../components/ui/Button.astro';
 ---
 
 <BaseLayout
-  title="Вопрос отправлен"
-  description="Подтверждение отправки вопроса Наталье Лизуновой."
+  title="Отправка обращений отключена"
+  description="Форма связи временно недоступна до настройки обработки персональных данных."
   noindex
 >
   <PageHero
-    eyebrow="Спасибо"
-    title="Ваш вопрос отправлен"
-    description="Сообщение принято. Наталья ответит по указанным вами контактным данным."
+    eyebrow="Статус формы"
+    title="Отправка обращений пока отключена"
+    description="Сайт не принимает и не сохраняет контактные данные до подтверждения рабочего email и обработчика формы."
   />
   <section class="section">
     <div class="container button-row">
       <Button href="/">Вернуться на главную</Button>
-      <Button href="/courses/" variant="ghost">О курсе</Button>
+      <Button href="/legal/" variant="ghost">Юридическая информация</Button>
     </div>
   </section>
 </BaseLayout>

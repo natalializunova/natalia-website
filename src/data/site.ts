@@ -40,9 +40,7 @@ export const footerNavigation = [
   {
     title: 'Документы',
     items: [
-      { href: '/privacy/', label: 'Политика конфиденциальности' },
-      { href: '/consent/', label: 'Обработка персональных данных' },
-      { href: '/offer/', label: 'Публичная оферта' },
+      { href: '/legal/', label: 'Юридическая информация' },
     ],
   },
 ] as const;

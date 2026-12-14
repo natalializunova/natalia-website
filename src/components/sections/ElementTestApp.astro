@@ -141,10 +141,6 @@ const payload = {
     const elementOrder: ElementKey[] = ['fire', 'earth', 'air', 'water'];
     let state: TestState = { screen: 'intro', current: 0, answers: {} };
 
-    const track = (event: string) => {
-      const analyticsWindow = window as Window & { dataLayer?: Array<Record<string, string>> };
-      analyticsWindow.dataLayer?.push({ event });
-    };
     const save = () => sessionStorage.setItem(storageKey, JSON.stringify(state));
     const restore = () => {
       try {
@@ -233,26 +229,24 @@ const payload = {
       showScreen('results');
     };
 
-    root.querySelector('[data-action="start"]')?.addEventListener('click', () => { state = { screen: 'questions', current: 0, answers: {} }; showScreen('questions'); renderQuestion(); track('element_test_start'); });
+    root.querySelector('[data-action="start"]')?.addEventListener('click', () => { state = { screen: 'questions', current: 0, answers: {} }; showScreen('questions'); renderQuestion(); });
     root.querySelector<HTMLFormElement>('[data-question-form]')?.addEventListener('submit', (event) => {
       event.preventDefault();
       const question = payload.questions[state.current];
       if (!state.answers[question.id]) return;
-      if (state.current === payload.questions.length - 1) { renderResults(); track('element_test_complete'); }
+      if (state.current === payload.questions.length - 1) renderResults();
       else { state.current += 1; save(); renderQuestion(); root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     });
     root.querySelector('[data-action="back"]')?.addEventListener('click', () => {
       if (state.current === 0) showScreen('intro');
       else { state.current -= 1; save(); renderQuestion(); }
     });
-    root.querySelector('[data-action="restart"]')?.addEventListener('click', () => { sessionStorage.removeItem(storageKey); state = { screen: 'questions', current: 0, answers: {} }; showScreen('questions'); renderQuestion(); track('element_test_restart'); root.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    root.querySelector('[data-course-link]')?.addEventListener('click', () => track('element_test_course_click'));
+    root.querySelector('[data-action="restart"]')?.addEventListener('click', () => { sessionStorage.removeItem(storageKey); state = { screen: 'questions', current: 0, answers: {} }; showScreen('questions'); renderQuestion(); root.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
     restore();
     if (state.screen === 'questions') { showScreen('questions'); renderQuestion(); }
     else if (state.screen === 'results' && Object.keys(state.answers).length === payload.questions.length) renderResults();
     else showScreen('intro');
-    track('element_test_view');
   }
 </script>
 

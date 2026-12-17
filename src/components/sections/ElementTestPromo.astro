@@ -31,7 +31,7 @@ import DecorativeFrame from '../ui/DecorativeFrame.astro';
 
 <style>
   .element-test-promo { position: relative; display: grid; margin-top: clamp(var(--space-3), 2vw, var(--space-5)); padding-block: var(--space-7); border-block: var(--border-subtle); overflow: hidden; background: transparent; }
-  .element-test-promo::before { position: absolute; inset: var(--space-3); border: 1px solid rgb(245 197 66 / 10%); content: ''; pointer-events: none; }
+  .element-test-promo::before { position: absolute; inset: var(--space-3); border: 1px solid rgb(212 175 55 / 10%); content: ''; pointer-events: none; }
   .element-test-promo__visual { position: relative; z-index: 1; width: min(100%, var(--feature-media-max)); min-height: 0; margin-inline: auto; }
   .element-test-promo__visual :global(img) { display: block; width: 100%; height: auto; filter: saturate(0.92) contrast(1.05); }
   .element-test-promo__copy { position: relative; z-index: 2; align-self: center; padding: var(--space-5); }
@@ -39,8 +39,8 @@ import DecorativeFrame from '../ui/DecorativeFrame.astro';
   .element-test-promo__lead { max-width: var(--measure-lead); margin-top: var(--space-4); color: var(--color-text); font-size: var(--text-lg); line-height: var(--leading-body); }
   .element-test-promo__facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-5) 0 0; padding: 0; color: var(--color-muted); font-size: var(--text-sm); list-style: none; }
   .element-test-promo__facts li { display: flex; align-items: center; gap: var(--space-2); }
-  .element-test-promo__facts li::before { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--color-gold-radiant); box-shadow: 0 0 0.75rem rgb(255 215 0 / 58%); content: ''; }
-  .element-test-promo :global(.button) { border-color: var(--color-gold-radiant); background: linear-gradient(135deg, var(--color-gold-highlight), var(--color-gold-radiant) 48%, var(--color-gold-editorial)); box-shadow: 0 0 2rem rgb(255 215 0 / 13%); }
+  .element-test-promo__facts li::before { width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--color-gold-radiant); box-shadow: 0 0 0.75rem rgb(217 206 54 / 58%); content: ''; }
+  .element-test-promo :global(.button) { border-color: var(--color-gold-radiant); background: linear-gradient(135deg, var(--color-gold-highlight), var(--color-gold-radiant) 48%, var(--color-gold-editorial)); box-shadow: 0 0 2rem rgb(217 206 54 / 13%); }
   @media (min-width: 64rem) {
     .element-test-promo { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 34rem; align-items: center; gap: var(--layout-column-gap); padding-inline: var(--space-7); }
     .element-test-promo__visual { grid-column: 2; }

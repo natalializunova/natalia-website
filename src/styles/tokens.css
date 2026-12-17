@@ -1,43 +1,85 @@
 :root {
-  /* Brand palette */
-  --color-bg: #050506;
-  --color-surface: #100b0d;
-  --color-surface-soft: #170d11;
-  --color-surface-deep: #050506;
-  --color-burgundy: #54232f;
-  --color-burgundy-light: #743543;
-  --color-clay: #955a43;
-  --color-sand: #f5c542;
-  --color-gold-bright: #f5c542;
-  --color-gold: #e3bb3f;
-  --color-gold-muted: #b58b2b;
-  --color-gold-radiant: #ffd700;
-  --color-gold-highlight: #fff0a3;
-  --color-gold-deep: #b8860b;
-  --color-gold-editorial: #f5c542;
-  --color-gold-editorial-light: #f8da80;
-  --color-gold-antique: #a8813c;
+  /* Client-approved metallic palette */
+  --palette-graphite-shadow: #050505;
+  --palette-graphite: #1a1a1a;
+  --palette-graphite-highlight: #4a4a4a;
+  --palette-red-shadow: #4a0000;
+  --palette-red: #b80000;
+  --palette-red-highlight: #ff2a2a;
+  --palette-red-deep: #6e0000;
+  --palette-gold-shadow: #9e7b16;
+  --palette-gold: #d4af37;
+  --palette-gold-highlight: #fff2a6;
+  --palette-gold-deep: #b88f1d;
+  --palette-blue-shadow: #002b59;
+  --palette-blue: #0066cc;
+  --palette-blue-highlight: #4da6ff;
+  --palette-blue-deep: #003d80;
+  --palette-ruby-shadow: #360005;
+  --palette-ruby: #80000d;
+  --palette-ruby-highlight: #d91e36;
+  --palette-ruby-deep: #4d0008;
+  --palette-copper-shadow: #592718;
+  --palette-copper: #b5654d;
+  --palette-copper-highlight: #fad2c5;
+  --palette-copper-deep: #783825;
+  --palette-champagne-shadow: #8a6824;
+  --palette-champagne: #d4af5a;
+  --palette-champagne-highlight: #fff7d6;
+  --palette-champagne-deep: #a67f30;
+  --palette-lemon-shadow: #968d1d;
+  --palette-lemon: #d9ce36;
+  --palette-lemon-highlight: #ffffcc;
+  --palette-lemon-deep: #b5ab26;
+
+  --gradient-graphite-metallic: linear-gradient(90deg, #050505 0%, #1a1a1a 50%, #4a4a4a 75%, #050505 100%);
+  --gradient-red-metallic: linear-gradient(90deg, #4a0000 0%, #b80000 50%, #ff2a2a 75%, #6e0000 100%);
+  --gradient-gold-metallic: linear-gradient(90deg, #9e7b16 0%, #d4af37 50%, #fff2a6 75%, #b88f1d 100%);
+  --gradient-blue-metallic: linear-gradient(90deg, #002b59 0%, #0066cc 50%, #4da6ff 75%, #003d80 100%);
+  --gradient-ruby-metallic: linear-gradient(90deg, #360005 0%, #80000d 50%, #d91e36 75%, #4d0008 100%);
+  --gradient-copper-metallic: linear-gradient(90deg, #592718 0%, #b5654d 45%, #fad2c5 75%, #783825 100%);
+  --gradient-champagne-metallic: linear-gradient(90deg, #8a6824 0%, #d4af5a 45%, #fff7d6 75%, #a67f30 100%);
+  --gradient-lemon-metallic: linear-gradient(90deg, #968d1d 0%, #d9ce36 45%, #ffffcc 75%, #b5ab26 100%);
+
+  /* Semantic palette */
+  --color-bg: var(--palette-graphite-shadow);
+  --color-surface: var(--palette-graphite);
+  --color-surface-soft: #360005;
+  --color-surface-deep: var(--palette-graphite-shadow);
+  --color-burgundy: var(--palette-ruby);
+  --color-burgundy-light: var(--palette-ruby-highlight);
+  --color-clay: var(--palette-copper);
+  --color-sand: var(--palette-champagne);
+  --color-gold-bright: var(--palette-lemon);
+  --color-gold: var(--palette-gold);
+  --color-gold-muted: var(--palette-gold-shadow);
+  --color-gold-radiant: var(--palette-lemon);
+  --color-gold-highlight: var(--palette-lemon-highlight);
+  --color-gold-deep: var(--palette-gold-deep);
+  --color-gold-editorial: var(--palette-gold);
+  --color-gold-editorial-light: var(--palette-champagne-highlight);
+  --color-gold-antique: var(--palette-champagne-deep);
   --color-bg-editorial: var(--color-bg);
-  --color-surface-burgundy: #211316;
-  --color-surface-burgundy-deep: #301b20;
+  --color-surface-burgundy: var(--palette-ruby-shadow);
+  --color-surface-burgundy-deep: var(--palette-ruby-deep);
   --color-text-editorial: var(--color-gold-editorial-light);
   --color-muted-editorial: var(--color-gold-bright);
   --color-heading-editorial: var(--color-gold-radiant);
-  --color-metal: #8c857b;
-  --color-text: #f8da80;
+  --color-metal: var(--palette-graphite-highlight);
+  --color-text: var(--palette-champagne-highlight);
   --color-ivory: var(--color-text);
-  --color-muted: #d8b86c;
-  --color-border: #54232f;
-  --color-black: #050506;
+  --color-muted: var(--palette-champagne);
+  --color-border: var(--palette-ruby);
+  --color-black: var(--palette-graphite-shadow);
 
   /* Global site background: change these tokens when replacing the background. */
   --site-background-color: var(--color-black);
   --site-background-image: url("/images/site-background-desert-v1.png");
   --site-background-overlay: linear-gradient(
     180deg,
-    rgb(7 8 12 / 62%),
-    rgb(10 8 8 / 68%) 42%,
-    rgb(9 8 9 / 78%)
+    rgb(5 5 5 / 62%),
+    rgb(26 26 26 / 68%) 42%,
+    rgb(5 5 5 / 82%)
   );
   --site-background-position: center 32%;
   --site-background-size: cover;
@@ -113,25 +155,25 @@
   --size-touch-target: 3rem;
 
   /* Decorative system */
-  --border-subtle: 1px solid rgb(185 154 95 / 18%);
+  --border-subtle: 1px solid rgb(212 175 55 / 18%);
   --border-default: 1px solid var(--color-border);
-  --border-emphasis: 1px solid rgb(185 154 95 / 42%);
+  --border-emphasis: 1px solid rgb(212 175 55 / 42%);
   --frame-inset: var(--space-3);
-  --media-frame-border: 1px solid rgb(255 215 0 / 62%);
-  --media-frame-inner-border: 1px solid rgb(255 240 163 / 30%);
+  --media-frame-border: 1px solid rgb(217 206 54 / 62%);
+  --media-frame-inner-border: 1px solid rgb(255 255 204 / 30%);
   --media-frame-radius-standard: var(--radius-lg);
   --media-frame-radius-arch: var(--radius-arch);
   --media-frame-inset: var(--space-2);
-  --media-frame-shadow: var(--shadow-frame), 0 0 1.5rem rgb(255 215 0 / 10%);
-  --media-frame-blend: radial-gradient(circle, transparent 50%, rgb(5 5 6 / 28%) 76%, rgb(5 5 6 / 72%) 100%);
+  --media-frame-shadow: var(--shadow-frame), 0 0 1.5rem rgb(217 206 54 / 10%);
+  --media-frame-blend: radial-gradient(circle, transparent 50%, rgb(5 5 5 / 28%) 76%, rgb(5 5 5 / 72%) 100%);
   --radius-sm: 0.25rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-arch: 48% 48% var(--radius-lg) var(--radius-lg) / 18% 18%
     var(--radius-lg) var(--radius-lg);
-  --shadow-card: 0 1.5rem 3.5rem rgb(0 0 0 / 20%);
-  --shadow-frame: 0 2rem 5rem rgb(0 0 0 / 34%);
-  --shadow-focus: 0 0 0 3px rgb(185 154 95 / 12%);
+  --shadow-card: 0 1.5rem 3.5rem rgb(5 5 5 / 20%);
+  --shadow-frame: 0 2rem 5rem rgb(5 5 5 / 34%);
+  --shadow-focus: 0 0 0 3px rgb(212 175 55 / 12%);
   --transition-fast: 180ms ease;
   --transition-slow: 420ms ease;
   --transition: var(--transition-fast);

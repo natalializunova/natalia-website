@@ -131,8 +131,8 @@ textarea {
   background: linear-gradient(
     90deg,
     transparent,
-    rgb(185 154 95 / 16%) 22%,
-    rgb(185 154 95 / 16%) 78%,
+    rgb(212 175 55 / 16%) 22%,
+    rgb(212 175 55 / 16%) 78%,
     transparent
   );
   content: "";
@@ -269,7 +269,7 @@ p.muted {
     transform var(--transition-fast);
 }
 .button:hover {
-  background: #c3aa77;
+  background: var(--palette-gold-highlight);
   transform: translateY(-2px);
 }
 .button--ghost {
@@ -277,7 +277,7 @@ p.muted {
   color: var(--color-text);
 }
 .button--ghost:hover {
-  background: rgb(181 154 101 / 10%);
+  background: rgb(212 175 55 / 10%);
   color: var(--color-gold);
 }
 .text-link {
@@ -309,7 +309,7 @@ p.muted {
   overflow: hidden;
   border: var(--border-subtle);
   border-radius: var(--radius-lg);
-  background: linear-gradient(155deg, rgb(84 35 47 / 86%), rgb(5 5 6 / 96%));
+  background: linear-gradient(155deg, rgb(54 0 5 / 86%), rgb(5 5 5 / 96%));
   box-shadow: var(--shadow-card);
   transition:
     border-color var(--transition-fast),
@@ -317,10 +317,10 @@ p.muted {
     transform var(--transition-slow);
 }
 .card:hover {
-  border-color: rgb(185 154 95 / 46%);
+  border-color: rgb(212 175 55 / 46%);
   box-shadow:
-    0 1.8rem 4rem rgb(0 0 0 / 28%),
-    0 0 2rem rgb(84 35 47 / 12%);
+    0 1.8rem 4rem rgb(5 5 5 / 28%),
+    0 0 2rem rgb(128 0 13 / 12%);
   transform: translateY(-3px);
 }
 .card__image {
@@ -356,7 +356,7 @@ p.muted {
   max-width: var(--measure-wide);
   padding: var(--space-4) var(--space-5);
   border-left: 2px solid var(--color-gold);
-  background: rgb(181 154 101 / 7%);
+  background: rgb(212 175 55 / 7%);
   color: var(--color-muted);
   font-size: var(--text-sm);
 }

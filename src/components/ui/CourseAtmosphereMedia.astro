@@ -46,7 +46,7 @@ const {
     position: absolute;
     inset: 0.75rem;
     z-index: 3;
-    border: 1px solid rgb(216 184 108 / 24%);
+    border: 1px solid rgb(212 175 90 / 24%);
     content: '';
     pointer-events: none;
   }
@@ -72,43 +72,43 @@ const {
 
   .course-media__veil {
     background:
-      radial-gradient(circle at 78% 24%, transparent 0 12%, rgb(181 154 101 / 11%) 22%, transparent 43%),
-      linear-gradient(120deg, rgb(7 7 8 / 46%), transparent 48%, rgb(84 35 47 / 20%));
+      radial-gradient(circle at 78% 24%, transparent 0 12%, rgb(212 175 90 / 11%) 22%, transparent 43%),
+      linear-gradient(120deg, rgb(5 5 5 / 46%), transparent 48%, rgb(128 0 13 / 20%));
     mix-blend-mode: screen;
     animation: course-veil-drift 11s ease-in-out infinite alternate;
   }
 
   .course-media__light {
-    background: radial-gradient(ellipse at 55% 70%, rgb(216 184 108 / 16%), transparent 38%);
+    background: radial-gradient(ellipse at 55% 70%, rgb(212 175 90 / 16%), transparent 38%);
     opacity: 0.58;
     animation: course-light-pulse 5.5s ease-in-out infinite;
   }
 
   .course-media--candle .course-media__light {
     background:
-      radial-gradient(circle at 52% 34%, rgb(255 205 111 / 30%), transparent 12%),
-      radial-gradient(ellipse at 50% 54%, rgb(188 76 38 / 22%), transparent 48%);
+      radial-gradient(circle at 52% 34%, rgb(255 242 166 / 30%), transparent 12%),
+      radial-gradient(ellipse at 50% 54%, rgb(184 0 0 / 22%), transparent 48%);
     animation-duration: 2.8s;
   }
 
   .course-media--protection .course-media__light {
     inset: 5%;
-    border: 1px solid rgb(216 184 108 / 30%);
+    border: 1px solid rgb(212 175 90 / 30%);
     border-radius: 50%;
-    background: radial-gradient(circle, transparent 48%, rgb(216 184 108 / 13%) 58%, transparent 70%);
+    background: radial-gradient(circle, transparent 48%, rgb(212 175 90 / 13%) 58%, transparent 70%);
     animation-duration: 7s;
   }
 
   .course-media--journey .course-media__veil,
   .course-media--sanctuary .course-media__veil {
     background:
-      linear-gradient(180deg, transparent 38%, rgb(7 7 8 / 20%)),
-      radial-gradient(ellipse at 50% 68%, rgb(214 214 204 / 13%), transparent 44%);
+      linear-gradient(180deg, transparent 38%, rgb(5 5 5 / 20%)),
+      radial-gradient(ellipse at 50% 68%, rgb(255 247 214 / 13%), transparent 44%);
     filter: blur(1.1rem);
   }
 
   .course-media--mirror .course-media__light {
-    background: radial-gradient(ellipse at 64% 42%, rgb(216 184 108 / 18%), transparent 28%);
+    background: radial-gradient(ellipse at 64% 42%, rgb(212 175 90 / 18%), transparent 28%);
   }
 
   @keyframes course-image-breathe {

@@ -37,15 +37,15 @@ import frameImage from '../../assets/images/hero-portal-frame-transparent-v1.png
     width: 100%;
     height: 100%;
     isolation: isolate;
-    filter: drop-shadow(0 2rem 2.8rem rgb(0 0 0 / 40%)) drop-shadow(0 0 2.4rem rgb(216 184 108 / 16%));
+    filter: drop-shadow(0 2rem 2.8rem rgb(5 5 5 / 40%)) drop-shadow(0 0 2.4rem rgb(212 175 90 / 16%));
   }
 
-  .hero-scene__view { position: absolute; top: 27.7%; right: 33.1%; bottom: 9.2%; left: 32.8%; z-index: 1; overflow: hidden; background: #071017; box-shadow: inset 0 0 2rem rgb(0 0 0 / 72%); }
-  .hero-scene__view::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(6 12 19 / 4%), transparent 45%, rgb(3 5 7 / 24%)), radial-gradient(circle at 66% 40%, rgb(255 215 151 / 14%), transparent 40%); content: ''; pointer-events: none; }
+  .hero-scene__view { position: absolute; top: 27.7%; right: 33.1%; bottom: 9.2%; left: 32.8%; z-index: 1; overflow: hidden; background: var(--palette-blue-shadow); box-shadow: inset 0 0 2rem rgb(5 5 5 / 72%); }
+  .hero-scene__view::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 43 89 / 4%), transparent 45%, rgb(5 5 5 / 24%)), radial-gradient(circle at 66% 40%, rgb(255 247 214 / 14%), transparent 40%); content: ''; pointer-events: none; }
   .hero-scene__view :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; filter: saturate(0.96) contrast(1.04) brightness(0.98); transform: scale(1.025); }
   .hero-scene :global(.hero-scene__frame) { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-  .hero-scene__forest-glow { position: absolute; top: 20%; right: 3%; z-index: 2; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(255 226 171 / 32%), rgb(203 158 87 / 9%) 44%, transparent 72%); filter: blur(0.4rem); mix-blend-mode: screen; pointer-events: none; }
-  .hero-scene__sun-glow { position: absolute; top: 7%; left: 39%; z-index: 4; width: 22%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(255 238 187 / 24%), rgb(216 184 108 / 7%) 45%, transparent 72%); filter: blur(0.3rem); mix-blend-mode: screen; pointer-events: none; }
+  .hero-scene__forest-glow { position: absolute; top: 20%; right: 3%; z-index: 2; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(255 247 214 / 32%), rgb(212 175 90 / 9%) 44%, transparent 72%); filter: blur(0.4rem); mix-blend-mode: screen; pointer-events: none; }
+  .hero-scene__sun-glow { position: absolute; top: 7%; left: 39%; z-index: 4; width: 22%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(255 242 166 / 24%), rgb(212 175 55 / 7%) 45%, transparent 72%); filter: blur(0.3rem); mix-blend-mode: screen; pointer-events: none; }
 
   .hero-scene[data-motion='on'] .hero-scene__view :global(img) { animation: forest-breathe 16s ease-in-out infinite alternate; }
   .hero-scene[data-motion='on'] .hero-scene__forest-glow { animation: forest-light 8s ease-in-out infinite alternate; }

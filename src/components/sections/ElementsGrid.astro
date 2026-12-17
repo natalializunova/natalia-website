@@ -110,7 +110,7 @@ const videos = {
   }
 
   .element-card {
-    --card-accent: 181 154 101;
+    --card-accent: 181 101 77;
     position: relative;
     min-height: clamp(10rem, 38vw, 14rem);
     padding: 0;
@@ -118,15 +118,15 @@ const videos = {
     border: var(--media-frame-border);
     border-radius: var(--media-frame-radius-standard);
     background: var(--color-black);
-    box-shadow: 0 0 1rem rgb(255 215 0 / 7%);
+    box-shadow: 0 0 1rem rgb(217 206 54 / 7%);
     color: var(--color-ivory);
     opacity: 1;
     text-align: left;
   }
 
-  .element-card--water { --card-accent: 147 176 190; }
-  .element-card--fire { --card-accent: 216 119 59; }
-  .element-card--air { --card-accent: 202 200 192; }
+  .element-card--water { --card-accent: 77 166 255; }
+  .element-card--fire { --card-accent: 255 42 42; }
+  .element-card--air { --card-accent: 255 247 214; }
 
   .element-card::after {
     position: absolute;
@@ -159,14 +159,14 @@ const videos = {
 
   .element-card__atmosphere, .element-card__shade { position: absolute; inset: -14%; pointer-events: none; }
   .element-card__atmosphere { z-index: 1; }
-  .element-card__shade { inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(7 7 8 / 10%), transparent 40%, rgb(7 7 8 / 84%)); }
+  .element-card__shade { inset: 0; z-index: 2; background: linear-gradient(180deg, rgb(26 26 26 / 10%), transparent 40%, rgb(5 5 5 / 84%)); }
 
-  .element-card__name { position: absolute; right: var(--space-4); bottom: var(--space-4); left: var(--space-4); z-index: 3; font-family: var(--font-display); font-size: var(--text-lg); line-height: var(--leading-heading); text-shadow: 0 0.65rem 1.5rem rgb(0 0 0 / 82%); }
+  .element-card__name { position: absolute; right: var(--space-4); bottom: var(--space-4); left: var(--space-4); z-index: 3; font-family: var(--font-display); font-size: var(--text-lg); line-height: var(--leading-heading); text-shadow: 0 0.65rem 1.5rem rgb(5 5 5 / 82%); }
 
-  .element-card--earth .element-card__atmosphere { background: radial-gradient(circle at 68% 26%, rgb(216 184 108 / 26%), transparent 36%); animation: earth-light 7s ease-in-out infinite alternate; }
-  .element-card--water .element-card__atmosphere { background: linear-gradient(112deg, transparent 18%, rgb(197 221 229 / 20%) 48%, transparent 76%); mix-blend-mode: screen; animation: water-shimmer 3.8s ease-in-out infinite alternate; }
-  .element-card--fire .element-card__atmosphere { background: radial-gradient(ellipse at 50% 66%, rgb(255 143 53 / 32%), transparent 52%); mix-blend-mode: screen; animation: fire-glow 2.1s ease-in-out infinite alternate; }
-  .element-card--air .element-card__atmosphere { background: linear-gradient(100deg, transparent 8%, rgb(236 235 226 / 22%) 40%, transparent 68%); mix-blend-mode: screen; animation: air-mist 5.4s ease-in-out infinite alternate; }
+  .element-card--earth .element-card__atmosphere { background: radial-gradient(circle at 68% 26%, rgb(250 210 197 / 26%), transparent 36%); animation: earth-light 7s ease-in-out infinite alternate; }
+  .element-card--water .element-card__atmosphere { background: linear-gradient(112deg, transparent 18%, rgb(77 166 255 / 20%) 48%, transparent 76%); mix-blend-mode: screen; animation: water-shimmer 3.8s ease-in-out infinite alternate; }
+  .element-card--fire .element-card__atmosphere { background: radial-gradient(ellipse at 50% 66%, rgb(255 42 42 / 32%), transparent 52%); mix-blend-mode: screen; animation: fire-glow 2.1s ease-in-out infinite alternate; }
+  .element-card--air .element-card__atmosphere { background: linear-gradient(100deg, transparent 8%, rgb(255 247 214 / 22%) 40%, transparent 68%); mix-blend-mode: screen; animation: air-mist 5.4s ease-in-out infinite alternate; }
 
   @keyframes earth-light { from { opacity: 0.28; transform: translate3d(-4%, 2%, 0) scale(0.96); } to { opacity: 0.74; transform: translate3d(4%, -2%, 0) scale(1.06); } }
   @keyframes water-shimmer { from { opacity: 0.22; transform: translateX(-12%) skewX(-5deg); } to { opacity: 0.72; transform: translateX(12%) skewX(5deg); } }

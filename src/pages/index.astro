@@ -83,7 +83,7 @@ import { site } from '../data/site';
   .hero { position: relative; display: grid; min-height: calc(100svh - var(--header-height)); padding-block: var(--hero-edge-space); overflow: hidden; background: transparent; }
   .hero__grid { display: grid; align-items: center; gap: var(--layout-column-gap); }
   .hero__content { position: relative; z-index: 2; width: min(100%, var(--column-copy-max)); order: -1; justify-self: start; }
-  .hero h1 { max-width: 15ch; color: var(--color-gold-radiant); font-size: var(--text-h1); font-weight: 600; line-height: var(--leading-display); letter-spacing: var(--tracking-display); text-shadow: 0 0.8rem 2.8rem rgb(255 215 0 / 18%); }
+  .hero h1 { max-width: 15ch; color: var(--color-gold-radiant); font-size: var(--text-h1); font-weight: 600; line-height: var(--leading-display); letter-spacing: var(--tracking-display); text-shadow: 0 0.8rem 2.8rem rgb(217 206 54 / 18%); }
   .hero .lead { max-width: var(--measure-lead); margin-top: clamp(var(--space-4), 2.2svh, var(--space-6)); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-lg); font-weight: 400; line-height: 1.58; }
   .hero .button-row { margin-top: clamp(var(--space-4), 2.4svh, var(--space-6)); }
   .hero__visual { position: relative; }
@@ -95,7 +95,7 @@ import { site } from '../data/site';
   .philosophy-shell { position: relative; display: grid; gap: var(--layout-column-gap); align-items: stretch; }
   .philosophy-shell__visual { position: relative; min-height: clamp(22rem, min(40vw, 58svh), 34rem); overflow: hidden; background: var(--color-black); }
   .philosophy-shell__visual :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; filter: saturate(0.76) brightness(0.72); }
-  .philosophy-shell__visual::before { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(5 5 6 / 14%), transparent 42%, rgb(5 5 6 / 14%)); content: ''; pointer-events: none; }
+  .philosophy-shell__visual::before { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(5 5 5 / 14%), transparent 42%, rgb(5 5 5 / 14%)); content: ''; pointer-events: none; }
   .philosophy-shell__copy { width: min(100%, var(--column-copy-max)); align-content: start; justify-self: start; }
   .philosophy-shell__copy .button-row { margin-top: var(--space-3); }
   .philosophy-shell__quote { position: relative; align-self: end; max-width: 27rem; margin: auto 0 0; padding: var(--space-7) 0 0 var(--space-8); border: 0; color: var(--color-sand); font-family: var(--font-display); font-size: var(--text-quote); font-style: italic; line-height: 1.45; }

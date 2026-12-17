@@ -77,10 +77,10 @@ const style = [
     overflow: hidden;
     width: 100%;
     height: 100%;
-    border: 1px solid rgb(181 154 101 / 46%);
+    border: 1px solid rgb(212 175 90 / 46%);
     border-radius: 50%;
     background: var(--color-black);
-    box-shadow: 0 0 0 1px rgb(9 9 10 / 82%), 0 0 1.15rem rgb(181 154 101 / 17%);
+    box-shadow: 0 0 0 1px rgb(5 5 5 / 82%), 0 0 1.15rem rgb(212 175 90 / 17%);
     isolation: isolate;
   }
 
@@ -95,7 +95,7 @@ const style = [
     position: absolute;
     inset: 12% 15% 10%;
     z-index: 2;
-    background: radial-gradient(circle at 50% 43%, rgb(255 235 174 / 42%), rgb(211 177 105 / 13%) 28%, transparent 61%);
+    background: radial-gradient(circle at 50% 43%, rgb(255 247 214 / 42%), rgb(212 175 90 / 13%) 28%, transparent 61%);
     clip-path: polygon(50% 0%, 59% 34%, 100% 24%, 70% 50%, 100% 75%, 59% 66%, 50% 100%, 41% 66%, 0 75%, 30% 50%, 0 24%, 41% 34%);
     mix-blend-mode: screen;
     opacity: 0.34;
@@ -106,23 +106,23 @@ const style = [
 
   .snake-light {
     fill: none;
-    stroke: rgb(242 210 139 / 46%);
+    stroke: rgb(255 242 166 / 46%);
     stroke-dasharray: 4 14;
     stroke-linecap: round;
     stroke-width: 0.7;
-    filter: drop-shadow(0 0 0.22rem rgb(226 185 100 / 36%));
+    filter: drop-shadow(0 0 0.22rem rgb(212 175 55 / 36%));
     opacity: 0.48;
   }
 
-  .snake-light--green { stroke: rgb(172 197 142 / 40%); animation-delay: -3.5s; }
+  .snake-light--green { stroke: rgb(77 166 255 / 40%); animation-delay: -3.5s; }
 
   .snake-tongue {
     fill: none;
-    stroke: rgb(210 164 102 / 82%);
+    stroke: rgb(181 101 77 / 82%);
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 0.34;
-    filter: drop-shadow(0 0 0.15rem rgb(211 177 105 / 38%));
+    filter: drop-shadow(0 0 0.15rem rgb(212 175 90 / 38%));
     transform-box: fill-box;
   }
 
@@ -134,11 +134,11 @@ const style = [
   .author-sigil[data-animated='true'] .snake-light { animation: snake-light-flow 6.5s linear infinite, snake-breathe 7s ease-in-out infinite alternate; }
   .author-sigil[data-animated='true'] .snake-tongue--left { animation: tongue-left 4.2s ease-in-out infinite; }
   .author-sigil[data-animated='true'] .snake-tongue--right { animation: tongue-right 4.2s ease-in-out -0.14s infinite; }
-  .author-sigil[data-variant='radiant'] .author-sigil__media { box-shadow: 0 0 0 1px rgb(9 9 10 / 82%), 0 0 2rem rgb(216 184 108 / 38%); }
+  .author-sigil[data-variant='radiant'] .author-sigil__media { box-shadow: 0 0 0 1px rgb(5 5 5 / 82%), 0 0 2rem rgb(212 175 90 / 38%); }
   .author-sigil[data-variant='radiant'] .author-sigil__star { opacity: 0.62; filter: brightness(1.25); }
   .author-sigil[data-variant='radiant'] .snake-light { stroke-width: 0.9; opacity: 0.7; }
 
-  @keyframes sigil-presence { from { box-shadow: 0 0 0 1px rgb(9 9 10 / 82%), 0 0 1rem rgb(181 154 101 / 14%); } to { box-shadow: 0 0 0 1px rgb(9 9 10 / 82%), 0 0 1.8rem rgb(181 154 101 / 31%); } }
+  @keyframes sigil-presence { from { box-shadow: 0 0 0 1px rgb(5 5 5 / 82%), 0 0 1rem rgb(212 175 90 / 14%); } to { box-shadow: 0 0 0 1px rgb(5 5 5 / 82%), 0 0 1.8rem rgb(212 175 90 / 31%); } }
 
   @keyframes star-breathe {
     0%, 100% { opacity: 0.26; filter: brightness(0.96) blur(0.15px); transform: scale(0.95); }
